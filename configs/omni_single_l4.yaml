@@ -1,0 +1,72 @@
+# Single-GPU NVIDIA L4 (24 GB) deploy configuration for Qwen2.5-Omni-3B on vLLM-Omni 0.32.0.
+#
+# Derived from the official v0.32.0 deploy YAML (2x H100):
+#   https://raw.githubusercontent.com/vllm-project/vllm-omni/v0.32.0/vllm_omni/deploy/qwen2_5_omni.yaml
+#
+# Key changes for 1x L4 24 GB:
+#   1. All three stages (0=thinker, 1=talker, 2=code2wav) are pinned to devices: "0".
+#   2. Per-stage gpu_memory_utilization sums to 0.85 (0.50 + 0.22 + 0.13) to leave
+#      headroom for 3 worker CUDA contexts and transient allocator spikes.
+#   3. Context and batch limits are reduced to max_model_len=4096 and
+#      max_num_batched_tokens=4096 with max_num_seqs=1 to shrink KV cache footprint.
+#   4. Stage 2 keeps enable_flashinfer_autotune: false and async_scheduling: false
+#      per upstream v0.32.0 guidance to prevent autotune OOM on shared cuda:0.
+#
+# Whether this 3-stage pipeline fits on a single 24 GB L4 is an open empirical
+# question validated only on a real Colab L4 runtime.
+
+async_chunk: false
+dtype: "bfloat16"
+trust_remote_code: true
+enable_prefix_caching: false
+
+stages:
+  - stage_id: 0
+    # Thinker (multimodal encoder + text AR decoder)
+    devices: "0"
+    max_model_len: 4096
+    max_num_batched_tokens: 4096
+    max_num_seqs: 1
+    gpu_memory_utilization: 0.50
+    enforce_eager: true
+    mm_processor_cache_gb: 0
+    default_sampling_params:
+      temperature: 0.0
+      top_p: 1.0
+      top_k: -1
+      max_tokens: 256
+      seed: 42
+      repetition_penalty: 1.1
+
+  - stage_id: 1
+    # Talker (speech codec token AR generator)
+    devices: "0"
+    max_model_len: 4096
+    max_num_batched_tokens: 4096
+    max_num_seqs: 1
+    gpu_memory_utilization: 0.22
+    enforce_eager: true
+    default_sampling_params:
+      temperature: 0.9
+      top_p: 0.8
+      top_k: 40
+      max_tokens: 1024
+      seed: 42
+      repetition_penalty: 1.05
+
+  - stage_id: 2
+    # Code2Wav (DiT / vocoder waveform synthesizer)
+    devices: "0"
+    max_num_batched_tokens: 4096
+    max_num_seqs: 1
+    gpu_memory_utilization: 0.13
+    enforce_eager: true
+    enable_flashinfer_autotune: false
+    async_scheduling: false
+    default_sampling_params:
+      temperature: 0.0
+      top_p: 1.0
+      top_k: -1
+      max_tokens: 1024
+      seed: 42
+      repetition_penalty: 1.1
