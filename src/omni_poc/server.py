@@ -85,6 +85,24 @@ _STAGE_PATTERNS: tuple[tuple[str, re.Pattern[str]], ...] = (
 )
 
 
+def build_server_env(command: list[str], extra_env: dict[str, str] | None = None) -> dict[str, str]:
+    """Build subprocess environment, activating the target venv's bin/ directory on PATH."""
+    env = os.environ.copy()
+    if command:
+        exe_path = Path(command[0])
+        if exe_path.parent != Path(".") and str(exe_path.parent):
+            bin_dir = str(exe_path.parent)
+            existing_path = env.get("PATH", "")
+            path_parts = existing_path.split(os.pathsep) if existing_path else []
+            if bin_dir not in path_parts:
+                env["PATH"] = f"{bin_dir}{os.pathsep}{existing_path}" if existing_path else bin_dir
+            if exe_path.parent.name in ("bin", "Scripts"):
+                env["VIRTUAL_ENV"] = str(exe_path.parent.parent)
+    if extra_env:
+        env.update(extra_env)
+    return env
+
+
 def parse_startup_diagnostics(log_text: str) -> StartupDiagnostics:
     """Inspect vLLM / vLLM-Omni server logs for weight-load time, CUDA OOM, and failing stage."""
     weight_load_s: float | None = None
@@ -106,7 +124,13 @@ def parse_startup_diagnostics(log_text: str) -> StartupDiagnostics:
             oom_detected = True
             oom_line_indices.append(idx)
             matched_error_lines.append(line.strip())
-        elif "Traceback (most recent call last):" in line or "RuntimeError:" in line or "ValueError:" in line:
+        elif (
+            "Traceback (most recent call last):" in line
+            or "RuntimeError:" in line
+            or "ValueError:" in line
+            or "FileNotFoundError:" in line
+            or "StageEngineCoreProc failed to start" in line
+        ):
             matched_error_lines.append(line.strip())
 
     # Search near the error/OOM window first, then fallback to the full tail of the log
@@ -265,8 +289,7 @@ class ManagedVllmServer:
         )
         sampler.start()
 
-        env = os.environ.copy()
-        env.update(self.extra_env)
+        env = build_server_env(self.command, self.extra_env)
 
         popen_kwargs: dict[str, Any] = {
             "cwd": str(self.repo_root),

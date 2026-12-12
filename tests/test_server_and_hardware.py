@@ -14,7 +14,7 @@ from omni_poc.hardware import (
     wait_for_vram_release,
 )
 from omni_poc.runner import run_experiment
-from omni_poc.server import build_launch_command, parse_startup_diagnostics
+from omni_poc.server import build_launch_command, build_server_env, parse_startup_diagnostics
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 
@@ -33,6 +33,25 @@ def test_build_launch_commands_for_core_and_omni():
     assert "--deploy-config" in omni_cmd
     assert omni_cmd[omni_cmd.index("--deploy-config") + 1].endswith("omni_single_l4.yaml")
     assert "--port" in omni_cmd and "8002" in omni_cmd
+
+
+def test_build_server_env_prepends_venv_bin_to_path():
+    env = build_server_env(["/content/envs/vllm-omni/bin/vllm", "serve", "model"], {"VLLM_USE_FLASHINFER_SAMPLER": "0"})
+    assert env["PATH"].startswith("/content/envs/vllm-omni/bin") or env["PATH"].startswith("\\content\\envs\\vllm-omni\\bin")
+    assert env["VIRTUAL_ENV"].replace("\\", "/") == "/content/envs/vllm-omni"
+    assert env["VLLM_USE_FLASHINFER_SAMPLER"] == "0"
+
+
+def test_parse_startup_diagnostics_detects_stage0_file_not_found():
+    log = (
+        "(StageEngineCoreProc_stage0_replica0 pid=3061) ERROR [stage_engine_core_proc.py:331] "
+        "StageEngineCoreProc failed to start.\n"
+        "(StageEngineCoreProc_stage0_replica0 pid=3061) ERROR FileNotFoundError: [Errno 2] No such file or directory: 'ninja'\n"
+    )
+    diag = parse_startup_diagnostics(log)
+    assert diag.oom_detected is False
+    assert diag.failed_stage == "stage_0_thinker"
+    assert any("FileNotFoundError" in line for line in diag.matched_error_lines)
 
 
 def test_parse_startup_diagnostics_detects_oom_stage_and_weight_load_time():
