@@ -60,8 +60,7 @@ backends:
     gpu_memory_utilization: 0.85
     enforce_eager: true
     trust_remote_code: true
-    extra_cli_args:
-      - "--disable-log-requests"
+    extra_cli_args: []
     supports_audio_output: false
 
   omni:
@@ -75,6 +74,5 @@ backends:
     port: 8002
     dtype: "bfloat16"
     deploy_config: "configs/omni_single_l4.yaml"
-    extra_cli_args:
-      - "--disable-log-requests"
+    extra_cli_args: []
     supports_audio_output: true
