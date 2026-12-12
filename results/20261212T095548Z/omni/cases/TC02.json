@@ -1,0 +1,49 @@
+{
+  "case_id": "TC02",
+  "case_name": "Text + Image to Text",
+  "backend": "omni",
+  "status": "PASS",
+  "required_output_modalities": [
+    "text"
+  ],
+  "request_sent": true,
+  "latency_s": 2.7793,
+  "messages_sha256": "34fdaa9271b0fa706bb73ed6daf7b4195769cd42152fe04b1f0be4bbc0496941",
+  "payload_sha256": "40b5ce65fec72e09ed9d364f3d4130120825d8725e709edfaf00f0aefe836777",
+  "fixture_hashes": {
+    "fixtures/sample_scene.png": "24c4538fb4ec14de8a0a66f3b452e381077cd0ae4aafa0015179db3772fdd468"
+  },
+  "text_output": "The exact header label text at the top is \"SIGNAL 42\". The colored shapes shown are a red circle on the left, a blue square in the middle, and a green triangle on the right. If you have any other questions about this or anything else, feel free to let me know.",
+  "text_output_path": "outputs/TC02.txt",
+  "audio_output_path": null,
+  "audio_inspection": null,
+  "audio_transcript": null,
+  "choice_count": 1,
+  "usage": {
+    "completion_tokens": 63,
+    "prompt_tokens": 463,
+    "total_tokens": 526,
+    "completion_tokens_details": null,
+    "prompt_tokens_details": null
+  },
+  "vram_summary": {
+    "sample_interval_s": 0.5,
+    "sample_count": 7,
+    "baseline_mib": 18387,
+    "peak_used_mib": 18443,
+    "min_used_mib": 18387,
+    "last_used_mib": 18443,
+    "delta_peak_mib": 56
+  },
+  "correctness": {
+    "label": "MATCH",
+    "matched_groups": 4,
+    "total_groups": 4,
+    "missing_groups": [],
+    "audio_listening_required": false,
+    "note": "All expected fixture facts matched in returned text/transcript."
+  },
+  "reason": null,
+  "citation": null,
+  "error": null
+}

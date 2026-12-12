@@ -1,0 +1,48 @@
+{
+  "backend": "omni",
+  "status": "READY",
+  "command": [
+    "/content/envs/vllm-omni/bin/vllm",
+    "serve",
+    "/content/hf_cache/models--Qwen--Qwen2.5-Omni-3B/snapshots/f75b40e3da2003cdd6e1829b1f420ca70797c34e",
+    "--omni",
+    "--host",
+    "127.0.0.1",
+    "--port",
+    "8002",
+    "--served-model-name",
+    "Qwen/Qwen2.5-Omni-3B",
+    "--deploy-config",
+    "/content/omni-inference-poc/configs/omni_single_l4.yaml"
+  ],
+  "log_path": "/content/omni-inference-poc/results/runs/20261212T095548Z/omni/server.log",
+  "launch_to_ready_s": 176.7807,
+  "models_verified": true,
+  "available_models": [
+    "Qwen/Qwen2.5-Omni-3B"
+  ],
+  "vram_summary": {
+    "sample_interval_s": 0.5,
+    "sample_count": 341,
+    "baseline_mib": 0,
+    "peak_used_mib": 18387,
+    "min_used_mib": 0,
+    "last_used_mib": 18387,
+    "delta_peak_mib": 18387
+  },
+  "diagnostics": {
+    "oom_detected": false,
+    "failed_stage": null,
+    "weight_load_seconds": 17.8483,
+    "matched_error_lines": [],
+    "primary_error_line": null
+  },
+  "exit_code": null,
+  "error": null,
+  "launch_env": {
+    "virtual_env": "/content/envs/vllm-omni",
+    "path_head": "/content/envs/vllm-omni/bin",
+    "ninja_path": "/content/envs/vllm-omni/bin/ninja",
+    "vllm_use_flashinfer_sampler": "0"
+  }
+}

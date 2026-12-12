@@ -1,0 +1,13 @@
+{
+  "stopped": true,
+  "remaining_child_pids": [],
+  "port_closed": true,
+  "vram_release": {
+    "checked": true,
+    "released": true,
+    "baseline_mib": 0,
+    "observed_mib": 0,
+    "tolerance_mib": 1024,
+    "waited_s": 0.021
+  }
+}

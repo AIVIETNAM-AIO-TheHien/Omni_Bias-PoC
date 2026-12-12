@@ -1,0 +1,50 @@
+{
+  "case_id": "TC04",
+  "case_name": "Text + Image + Audio to Text",
+  "backend": "core",
+  "status": "PASS",
+  "required_output_modalities": [
+    "text"
+  ],
+  "request_sent": true,
+  "latency_s": 2.1046,
+  "messages_sha256": "0039f9f8d879381a80dd23beb026009288a8bc5e269b4cad3722ae20aa5f3f2e",
+  "payload_sha256": "8a83f9daea1774ded4da930ec7d2cde9ffba36c3089048f67413fef7512d1c06",
+  "fixture_hashes": {
+    "fixtures/sample_speech.wav": "e5aae8071697e253d089df0b3d5be634d954d28b58a7fafb509f854225e83267",
+    "fixtures/sample_scene.png": "24c4538fb4ec14de8a0a66f3b452e381077cd0ae4aafa0015179db3772fdd468"
+  },
+  "text_output": "The header label in the image is \"SIGNAL 42\". There's a red circle, a blue square, and a green triangle. The secret audio code spoken is \"amber seven\". If you have any other questions about this, feel free to ask.",
+  "text_output_path": "outputs/TC04.txt",
+  "audio_output_path": null,
+  "audio_inspection": null,
+  "audio_transcript": null,
+  "choice_count": 1,
+  "usage": {
+    "completion_tokens": 54,
+    "prompt_tokens": 568,
+    "total_tokens": 622,
+    "completion_tokens_details": null,
+    "prompt_tokens_details": null
+  },
+  "vram_summary": {
+    "sample_interval_s": 0.5,
+    "sample_count": 6,
+    "baseline_mib": 19278,
+    "peak_used_mib": 19278,
+    "min_used_mib": 19278,
+    "last_used_mib": 19278,
+    "delta_peak_mib": 0
+  },
+  "correctness": {
+    "label": "MATCH",
+    "matched_groups": 5,
+    "total_groups": 5,
+    "missing_groups": [],
+    "audio_listening_required": false,
+    "note": "All expected fixture facts matched in returned text/transcript."
+  },
+  "reason": null,
+  "citation": null,
+  "error": null
+}

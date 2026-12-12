@@ -1,0 +1,66 @@
+{
+  "case_id": "TC05",
+  "case_name": "Text to Speech",
+  "backend": "omni",
+  "status": "PASS",
+  "required_output_modalities": [
+    "audio"
+  ],
+  "request_sent": true,
+  "latency_s": 18.6599,
+  "messages_sha256": "a9a2f1ac100612efa67d3ea5b80a05f031da9aaf38cd133f7628b56d9276fada",
+  "payload_sha256": "1663ae8544f4ddab56879e2ae0994f82caa402d946c8e08d853b51ee5bf356cf",
+  "fixture_hashes": {},
+  "text_output": null,
+  "text_output_path": null,
+  "audio_output_path": "outputs/TC05.wav",
+  "audio_inspection": {
+    "valid_wav": true,
+    "channels": 1,
+    "sample_width_bytes": 2,
+    "sample_rate_hz": 24000,
+    "num_frames": 218880,
+    "duration_s": 9.12,
+    "rms_normalized": 0.0814,
+    "non_silent": true,
+    "byte_length": 437804,
+    "sha256": "77d156df05c6c992345930d6744c36e79e38c485d1fa7256b1044227c7116fed",
+    "error": null
+  },
+  "audio_transcript": null,
+  "choice_count": 1,
+  "usage": {
+    "completion_tokens": 0,
+    "prompt_tokens": 0,
+    "total_tokens": 0,
+    "completion_tokens_details": null,
+    "prompt_tokens_details": null
+  },
+  "vram_summary": {
+    "sample_interval_s": 0.5,
+    "sample_count": 37,
+    "baseline_mib": 18471,
+    "peak_used_mib": 18689,
+    "min_used_mib": 18471,
+    "last_used_mib": 18689,
+    "delta_peak_mib": 218
+  },
+  "correctness": {
+    "label": "NEEDS_LISTENING",
+    "matched_groups": 0,
+    "total_groups": 2,
+    "missing_groups": [
+      [
+        "welcome"
+      ],
+      [
+        "omni"
+      ]
+    ],
+    "audio_listening_required": true,
+    "note": "Audio WAV decoded and non-silent; no accompanying text/transcript returned — human listening check required."
+  },
+  "reason": null,
+  "citation": null,
+  "error": null
+}

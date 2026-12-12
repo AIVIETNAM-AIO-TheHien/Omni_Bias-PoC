@@ -40,9 +40,9 @@
 - [x] Build CLI entry points (`scripts/preflight.py`, `scripts/run_poc.py`) and Colab notebook (`notebooks/mini_poc_colab.ipynb`)
 - [x] Add and pass full CPU `pytest` suite (configs, fixtures, mock OpenAI multi-choice client, simulated OOM, hardware gate, `nbformat` + `nbclient`)
 - [x] Update `README.md`, `results/README.md`, and owning `docs/*.md`
-- [ ] Run end-to-end on Google Colab NVIDIA L4 (24 GB) after download approval
+- [x] Run end-to-end on Google Colab NVIDIA L4 (24 GB) after download approval
 - [ ] Perform human listening verification on Omni `TC05.wav` / `TC06.wav` (if Omni fits on L4) or document OOM stage diagnosis
-- [ ] Attach Colab L4 results to PR and move plan to `docs/plans/completed/`
+- [ ] After listening review, move plan to `docs/plans/completed/`
 
 ## Progress and Evidence
 
@@ -51,8 +51,8 @@
 ## Decisions and Blockers
 
 - Recorded decisions: `ADR-001` through `ADR-004` in [`docs/DECISIONS.md`](../../DECISIONS.md).
-- Colab L4 run `20261212T090737Z` reached Core inference. Omni stopped during stage 0 startup while invoking Ninja. The corrected launcher awaits a fresh L4 run.
+- Colab L4 run `20261212T090737Z` reached Core inference. Omni stopped during stage 0 startup while invoking Ninja. The corrected launcher reached READY in 20261212T095548Z.
 
 ## Final Results and Remaining Limitations
 
-- [First L4 run](../../../results/20261212T090737Z/comparison_table.md). Omni inference and human listening checks remain open.
+- [First L4 run](../../../results/20261212T090737Z/comparison_table.md). [Successful L4 rerun](../../../results/20261212T095548Z/comparison_table.md). Human listening checks remain open.

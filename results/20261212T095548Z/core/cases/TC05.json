@@ -1,0 +1,33 @@
+{
+  "case_id": "TC05",
+  "case_name": "Text to Speech",
+  "backend": "core",
+  "status": "UNSUPPORTED",
+  "required_output_modalities": [
+    "audio"
+  ],
+  "request_sent": false,
+  "latency_s": null,
+  "messages_sha256": null,
+  "payload_sha256": null,
+  "fixture_hashes": {},
+  "text_output": null,
+  "text_output_path": null,
+  "audio_output_path": null,
+  "audio_inspection": null,
+  "audio_transcript": null,
+  "choice_count": null,
+  "usage": null,
+  "vram_summary": null,
+  "correctness": {
+    "label": "N/A",
+    "matched_groups": 0,
+    "total_groups": 2,
+    "missing_groups": [],
+    "audio_listening_required": false,
+    "note": "Backend does not support this modality."
+  },
+  "reason": "vLLM Core 0.32.0 serves Qwen/Qwen2.5-Omni-3B via Qwen2_5OmniThinkerForConditionalGeneration (Thinker-only text output; Talker and Code2Wav speech synthesis stages are not supported).",
+  "citation": "https://docs.vllm.ai/en/stable/models/supported_models/",
+  "error": null
+}
