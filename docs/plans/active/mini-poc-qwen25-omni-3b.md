@@ -51,8 +51,8 @@
 ## Decisions and Blockers
 
 - Recorded decisions: `ADR-001` through `ADR-004` in [`docs/DECISIONS.md`](../../DECISIONS.md).
-- Blocker: Awaiting Google Colab L4 session and download approval (~18 GB weights + wheels).
+- Colab L4 run `20261212T090737Z` reached Core inference. Omni stopped during stage 0 startup while invoking Ninja. The corrected launcher awaits a fresh L4 run.
 
 ## Final Results and Remaining Limitations
 
-- No GPU inference results yet. Once Colab L4 finishes, record run ID, Core/Omni 12-cell statuses, latency, startup/request VRAM peaks, and any follow-up proposals (e.g., precision or GPU change if Omni OOMs) here before archiving the plan.
+- [First L4 run](../../../results/20261212T090737Z/comparison_table.md). Omni inference and human listening checks remain open.

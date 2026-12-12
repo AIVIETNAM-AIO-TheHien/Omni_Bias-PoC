@@ -1,10 +1,8 @@
 # Results & Provenance Evidence
 
-## Current Status
+## Colab L4 run
 
-- **Colab L4 experimental runs:** **None recorded yet.**
-- **Local CPU validation:** Verified via `pytest` (including `nbclient` execution of CPU cells in [`notebooks/mini_poc_colab.ipynb`](../notebooks/mini_poc_colab.ipynb)).
-- Per repository guardrails, **no latency, VRAM, or `PASS` rows are populated** until a real Colab L4 run completes and produces a provenance-verified `manifest.json` and `comparison_table.json`.
+[Original comparison table](20261212T090737Z/comparison_table.md) from commit `e80e5ca`. The table preserves the original parser output. Inspection of `omni/server.log` subsequently identified the missing executable and failing stage. See [project status](../docs/STATUS.md).
 
 ## Directory Convention
 
