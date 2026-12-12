@@ -1,2 +1,35 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "omni-inference-poc"
+version = "0.1.0"
+description = "Mini PoC comparing Qwen2.5-Omni-3B serving on vLLM Core 0.32.0 and vLLM-Omni 0.32.0"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "httpx>=0.27.0",
+    "openai>=1.55.0",
+    "pillow>=10.0.0",
+    "psutil>=5.9.0",
+    "pyyaml>=6.0.1",
+]
+
+[project.optional-dependencies]
+dev = [
+    "ipykernel>=6.29.0",
+    "nbclient>=0.10.0",
+    "nbformat>=5.10.0",
+    "pytest>=8.0.0",
+]
+download = [
+    "huggingface_hub>=0.25.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+pythonpath = ["src"]
