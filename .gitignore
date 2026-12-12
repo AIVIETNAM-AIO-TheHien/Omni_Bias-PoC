@@ -1,0 +1,17 @@
+.env
+.env.*
+!.env.example
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+data/
+checkpoints/
+.cache/
+*.safetensors
+*.ckpt
+*.pt
+*.pth
+results/runs/
+results/cache/
