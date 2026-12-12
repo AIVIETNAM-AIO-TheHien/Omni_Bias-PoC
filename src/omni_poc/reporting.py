@@ -271,6 +271,27 @@ def render_comparison_markdown(report: dict[str, Any]) -> str:
             f"{wl_str} | {vram_str} | {oom_str} | {rel_str} |"
         )
 
+    for backend_name in ("core", "omni"):
+        startup = report["backends"][backend_name].get("startup") or {}
+        if startup.get("status") != "FAIL":
+            continue
+        label = report["backends"][backend_name]["label"]
+        diag = startup.get("diagnostics") or {}
+        lines.extend(["", f"### {label} startup failure", ""])
+        if startup.get("error"):
+            lines.extend(f"    {line}" for line in startup["error"].splitlines())
+            lines.append("")
+        primary_error = diag.get("primary_error_line")
+        if not primary_error:
+            matched_errors = diag.get("matched_error_lines") or []
+            primary_error = matched_errors[-1] if matched_errors else None
+        if primary_error:
+            lines.extend(f"    {line}" for line in primary_error.splitlines())
+            lines.append("")
+        else:
+            lines.extend(["No specific error was found in the captured startup log.", ""])
+        lines.append(f"Full backend output: `{backend_name}/server.log`.")
+
     lines.extend(
         [
             "",

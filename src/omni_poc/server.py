@@ -5,6 +5,7 @@ from __future__ import annotations
 import os
 import platform
 import re
+import shutil
 import signal
 import socket
 import subprocess
@@ -30,6 +31,7 @@ class StartupDiagnostics:
     failed_stage: str | None
     weight_load_seconds: float | None
     matched_error_lines: list[str]
+    primary_error_line: str | None = None
 
     def to_dict(self) -> dict[str, Any]:
         return asdict(self)
@@ -48,6 +50,7 @@ class ServerStartupRecord:
     diagnostics: dict[str, Any]
     exit_code: int | None = None
     error: str | None = None
+    launch_env: dict[str, str | None] | None = None
 
     def to_dict(self) -> dict[str, Any]:
         return asdict(self)
@@ -69,7 +72,6 @@ _OOM_PATTERNS = (
     re.compile(r"OutOfMemoryError", re.IGNORECASE),
     re.compile(r"less than desired GPU memory utilization", re.IGNORECASE),
     re.compile(r"No available memory for the cache blocks", re.IGNORECASE),
-    re.compile(r"not enough memory", re.IGNORECASE),
 )
 
 _WEIGHT_LOAD_PATTERNS = (
@@ -78,10 +80,22 @@ _WEIGHT_LOAD_PATTERNS = (
     re.compile(r"init engine .*? took\s+([0-9.]+)\s+seconds", re.IGNORECASE),
 )
 
-_STAGE_PATTERNS: tuple[tuple[str, re.Pattern[str]], ...] = (
-    ("stage_2_code2wav", re.compile(r"(stage[-_\s:=]*2|code2wav)", re.IGNORECASE)),
-    ("stage_1_talker", re.compile(r"(stage[-_\s:=]*1|talker)", re.IGNORECASE)),
-    ("stage_0_thinker", re.compile(r"(stage[-_\s:=]*0|thinker)", re.IGNORECASE)),
+_STAGE_NAMES = ("stage_0_thinker", "stage_1_talker", "stage_2_code2wav")
+_PROCESS_PREFIX = re.compile(r"^\((\w+)(?: pid=\d+)?\)\s*")
+_STAGE_PROCESS = re.compile(r"StageEngineCoreProc_stage([012])(?:_replica\d+)?$")
+_STAGE_TAG = re.compile(r"^\[stage[-_ ]?([012])\]\s*", re.IGNORECASE)
+_ERROR_PREFIX = re.compile(r"^ERROR\s+(?:\d{2}-\d{2}\s+\d{2}:\d{2}:\d{2}\s+)?(?:\[[^\]]+:\d+\]\s+)?")
+_ANSI_ESCAPE = re.compile(r"\x1b\[[0-9;]*m")
+_EXCEPTION_LINE = re.compile(
+    r"^(?:\w+\.)*(?:\w*(?:Error|Exception|ExceptionGroup)|SystemExit)(?::|$)"
+    r"|^vllm(?: serve)?: error:|^ninja: error:"
+)
+_STARTUP_WRAPPER = re.compile(
+    r"StageEngineCoreProc (?:failed to start|died during|encountered a fatal error)"
+    r"|(?:Orchestrator initialization|Engine core initialization) failed"
+    r"|Orchestrator thread crashed"
+    r"|timed out waiting for \w+ from StageEngineCoreProc",
+    re.IGNORECASE,
 )
 
 
@@ -94,8 +108,9 @@ def build_server_env(command: list[str], extra_env: dict[str, str] | None = None
             bin_dir = str(exe_path.parent)
             existing_path = env.get("PATH", "")
             path_parts = existing_path.split(os.pathsep) if existing_path else []
-            if bin_dir not in path_parts:
-                env["PATH"] = f"{bin_dir}{os.pathsep}{existing_path}" if existing_path else bin_dir
+            normalized_bin = os.path.normcase(bin_dir)
+            path_parts = [part for part in path_parts if os.path.normcase(part) != normalized_bin]
+            env["PATH"] = os.pathsep.join([bin_dir, *path_parts])
             if exe_path.parent.name in ("bin", "Scripts"):
                 env["VIRTUAL_ENV"] = str(exe_path.parent.parent)
     # Default to PyTorch native top-k/top-p sampler unless explicitly overridden,
@@ -118,52 +133,58 @@ def parse_startup_diagnostics(log_text: str) -> StartupDiagnostics:
             except ValueError:
                 pass
 
-    lines = log_text.splitlines()
     matched_error_lines: list[str] = []
-    oom_detected = False
-    oom_line_indices: list[int] = []
-    for idx, line in enumerate(lines):
-        if any(p.search(line) for p in _OOM_PATTERNS):
-            oom_detected = True
-            oom_line_indices.append(idx)
-            matched_error_lines.append(line.strip())
-        elif (
-            "Traceback (most recent call last):" in line
-            or "RuntimeError:" in line
-            or "ValueError:" in line
-            or "FileNotFoundError:" in line
-            or "StageEngineCoreProc failed to start" in line
-        ):
-            matched_error_lines.append(line.strip())
+    exceptions: list[tuple[str, str | None, bool]] = []
+    logged_errors: list[tuple[str, str | None, bool]] = []
+    for raw_line in log_text.splitlines():
+        line = _ANSI_ESCAPE.sub("", raw_line).strip()
+        message = line
+        process = _PROCESS_PREFIX.match(message)
+        stage = None
+        if process:
+            stage = _STAGE_PROCESS.fullmatch(process[1])
+            message = message[process.end() :]
+        prefix = _ERROR_PREFIX.match(message)
+        if prefix:
+            message = message[prefix.end() :]
+        stage_tag = _STAGE_TAG.match(message)
+        if stage_tag:
+            stage = stage or stage_tag
+            message = message[stage_tag.end() :]
 
-    # Search near the error/OOM window first, then fallback to the full tail of the log
-    failed_stage: str | None = None
-    if oom_line_indices:
-        last_idx = oom_line_indices[-1]
-        window_text = "\n".join(lines[max(0, last_idx - 25) : min(len(lines), last_idx + 10)])
-        failed_stage = _detect_stage_in_text(window_text)
-    if failed_stage is None and matched_error_lines:
-        tail_text = "\n".join(lines[-80:])
-        failed_stage = _detect_stage_in_text(tail_text)
+        exception = _EXCEPTION_LINE.match(message)
+        oom = bool(exception or prefix or message.lower().startswith("cuda out of memory")) and any(
+            pattern.search(message) for pattern in _OOM_PATTERNS
+        )
+        wrapper = _STARTUP_WRAPPER.search(message)
+        if exception or prefix or oom or wrapper:
+            matched_error_lines.append(line)
+        if wrapper or message.startswith(("Traceback ", 'File "', "raise ")):
+            continue
+        stage_name = _STAGE_NAMES[int(stage[1])] if stage else None
+        if exception or oom:
+            exceptions.append((line, stage_name, oom))
+        elif prefix:
+            logged_errors.append((line, stage_name, False))
+
+    # Prefer an explicit GPU memory failure, then the first exception behind launcher wrappers.
+    # Take the stage from that same error so another worker's stage cannot be misattributed.
+    candidates = exceptions or logged_errors
+    first_error = candidates[0] if candidates else (None, None, False)
+    primary_error_line, failed_stage, oom_detected = next(
+        (error for error in exceptions if error[2]), first_error,
+    )
+    recent_errors = matched_error_lines[-10:]
+    if primary_error_line and primary_error_line not in recent_errors:
+        recent_errors = [primary_error_line, *recent_errors[-9:]]
 
     return StartupDiagnostics(
         oom_detected=oom_detected,
         failed_stage=failed_stage,
         weight_load_seconds=weight_load_s,
-        matched_error_lines=matched_error_lines[-10:],
+        matched_error_lines=recent_errors,
+        primary_error_line=primary_error_line,
     )
-
-
-def _detect_stage_in_text(text: str) -> str | None:
-    # Prefer the last mentioned stage near the failure so we catch the stage actively initializing
-    best_stage: str | None = None
-    best_pos = -1
-    for stage_name, pattern in _STAGE_PATTERNS:
-        for match in pattern.finditer(text):
-            if match.start() >= best_pos:
-                best_pos = match.start()
-                best_stage = stage_name
-    return best_stage
 
 
 def build_launch_command(
@@ -293,6 +314,12 @@ class ManagedVllmServer:
         sampler.start()
 
         env = build_server_env(self.command, self.extra_env)
+        launch_env = {
+            "virtual_env": env.get("VIRTUAL_ENV"),
+            "path_head": env.get("PATH", "").partition(os.pathsep)[0] or None,
+            "ninja_path": shutil.which("ninja", path=env.get("PATH", "")),
+            "vllm_use_flashinfer_sampler": env.get("VLLM_USE_FLASHINFER_SAMPLER"),
+        }
 
         popen_kwargs: dict[str, Any] = {
             "cwd": str(self.repo_root),
@@ -324,9 +351,10 @@ class ManagedVllmServer:
                 models_verified=False,
                 available_models=[],
                 vram_summary=vram_summary.to_dict(),
-                diagnostics=StartupDiagnostics(False, None, None, [str(exc)]).to_dict(),
+                diagnostics=StartupDiagnostics(False, None, None, [str(exc)], str(exc)).to_dict(),
                 exit_code=None,
                 error=f"Failed to launch server executable: {exc}",
+                launch_env=launch_env,
             )
 
         deadline = time.monotonic() + self.config.runtime.startup_timeout_s
@@ -351,8 +379,8 @@ class ManagedVllmServer:
                     vram_summary=vram_summary.to_dict(),
                     diagnostics=diag.to_dict(),
                     exit_code=ret,
-                    error=f"Server process exited prematurely with code {ret}"
-                    + (f" (CUDA OOM at {diag.failed_stage or 'unknown stage'})" if diag.oom_detected else ""),
+                    error=f"Server process exited prematurely with code {ret}",
+                    launch_env=launch_env,
                 )
 
             ready, models, err = check_server_ready(
@@ -379,6 +407,7 @@ class ManagedVllmServer:
                     diagnostics=diag.to_dict(),
                     exit_code=None,
                     error=None,
+                    launch_env=launch_env,
                 )
             last_probe_err = err
             time.sleep(self.config.runtime.health_poll_interval_s)
@@ -399,6 +428,7 @@ class ManagedVllmServer:
             diagnostics=diag.to_dict(),
             exit_code=self._proc.poll(),
             error=f"Startup timed out after {self.config.runtime.startup_timeout_s}s; last probe: {last_probe_err}",
+            launch_env=launch_env,
         )
 
     def stop(self) -> ServerTeardownRecord:

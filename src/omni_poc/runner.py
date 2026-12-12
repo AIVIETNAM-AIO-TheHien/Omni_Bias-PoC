@@ -42,11 +42,11 @@ from omni_poc.server import ManagedVllmServer
 def inspect_installed_versions(python_bin: str | None = None) -> dict[str, str | None]:
     """Query actual installed versions of key packages inside a target Python environment."""
     exe = python_bin or sys.executable
-    packages = ("vllm", "vllm-omni", "torch", "transformers", "openai", "soundfile")
+    packages = ("vllm", "vllm-omni", "torch", "transformers", "openai", "soundfile", "flashinfer-python", "ninja")
     script = (
-        "import importlib.metadata as m, json; "
+        "import importlib.metadata as m, json, sys; "
         f"pkgs = {list(packages)!r}; "
-        "out = {}; "
+        "out = {'python': sys.version.split()[0]}; "
         "\nfor p in pkgs:\n"
         "    try:\n        out[p] = m.version(p)\n"
         "    except m.PackageNotFoundError:\n        out[p] = None\n"
@@ -58,7 +58,7 @@ def inspect_installed_versions(python_bin: str | None = None) -> dict[str, str |
             return json.loads(proc.stdout.strip())
     except (OSError, subprocess.SubprocessError, json.JSONDecodeError):
         pass
-    return {p: None for p in packages}
+    return dict.fromkeys(("python", *packages))
 
 
 def _mark_unrun_cases(

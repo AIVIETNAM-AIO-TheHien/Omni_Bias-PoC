@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import os
 import sys
 from pathlib import Path
 
@@ -42,16 +43,57 @@ def test_build_server_env_prepends_venv_bin_to_path():
     assert env["VLLM_USE_FLASHINFER_SAMPLER"] == "0"
 
 
+def test_build_server_env_moves_target_venv_ahead_of_other_venvs(monkeypatch):
+    core_bin = str(Path("/content/envs/vllm-core/bin"))
+    omni_bin = str(Path("/content/envs/vllm-omni/bin"))
+    monkeypatch.setenv("PATH", os.pathsep.join([core_bin, omni_bin, "/usr/bin"]))
+    monkeypatch.delenv("VLLM_USE_FLASHINFER_SAMPLER", raising=False)
+
+    env = build_server_env([str(Path(omni_bin) / "vllm"), "serve", "model"])
+
+    assert env["PATH"].split(os.pathsep) == [omni_bin, core_bin, "/usr/bin"]
+    assert env["VLLM_USE_FLASHINFER_SAMPLER"] == "0"
+
+
 def test_parse_startup_diagnostics_detects_stage0_file_not_found():
+    worker = (
+        "\x1b[0;36m(StageEngineCoreProc_stage0_replica0 pid=8030)\x1b[0;0m "
+        "\x1b[31mERROR\x1b[0m 12-12 09:09:36 [stage_engine_core_proc.py:331]"
+    )
     log = (
-        "(StageEngineCoreProc_stage0_replica0 pid=3061) ERROR [stage_engine_core_proc.py:331] "
-        "StageEngineCoreProc failed to start.\n"
-        "(StageEngineCoreProc_stage0_replica0 pid=3061) ERROR FileNotFoundError: [Errno 2] No such file or directory: 'ninja'\n"
+        f"{worker} StageEngineCoreProc failed to start.\n"
+        f"{worker} FileNotFoundError: [Errno 2] No such file or directory: 'ninja'\n"
+        + "RuntimeError: Engine core initialization failed. See root cause above.\n" * 12
+        + "RuntimeError: Orchestrator initialization failed: Engine core initialization failed.\n"
     )
     diag = parse_startup_diagnostics(log)
     assert diag.oom_detected is False
     assert diag.failed_stage == "stage_0_thinker"
-    assert any("FileNotFoundError" in line for line in diag.matched_error_lines)
+    assert diag.primary_error_line.endswith("FileNotFoundError: [Errno 2] No such file or directory: 'ninja'")
+    assert "\x1b" not in diag.primary_error_line
+    assert diag.primary_error_line in diag.matched_error_lines
+
+
+def test_startup_error_stage_requires_stage_evidence_on_failure_line():
+    diag = parse_startup_diagnostics(
+        "INFO [stage_1] Initializing talker engine\n"
+        "torch.OutOfMemoryError: CUDA out of memory on cuda:0\n"
+        "INFO [stage_2] Stopping code2wav engine\n"
+    )
+
+    assert diag.oom_detected is True
+    assert diag.failed_stage is None
+    assert diag.primary_error_line == "torch.OutOfMemoryError: CUDA out of memory on cuda:0"
+
+
+def test_oom_uses_the_stage_of_the_oom_error():
+    diag = parse_startup_diagnostics(
+        "ERROR [stage_0] RuntimeError: unrelated initialization error\n"
+        "ERROR [stage_1] torch.OutOfMemoryError: CUDA out of memory on cuda:0\n"
+    )
+
+    assert diag.oom_detected is True
+    assert diag.failed_stage == "stage_1_talker"
 
 
 def test_parse_startup_diagnostics_detects_oom_stage_and_weight_load_time():
@@ -149,7 +191,7 @@ def test_runner_records_omni_startup_oom_and_marks_unsent_cases_not_tested(work_
         "import sys; "
         "print('Initializing stage 0 thinker'); "
         "print('Initializing stage 1 talker'); "
-        "print('torch.OutOfMemoryError: CUDA out of memory on cuda:0', file=sys.stderr); "
+        "print('ERROR [stage_1] torch.OutOfMemoryError: CUDA out of memory on cuda:0', file=sys.stderr); "
         "sys.exit(1)"
     )
     outcome = run_experiment(
@@ -158,6 +200,7 @@ def test_runner_records_omni_startup_oom_and_marks_unsent_cases_not_tested(work_
         run_id="sim-omni-oom",
         output_root=work_dir,
         allow_non_l4=True,
+        extra_env_by_backend={"omni": {"VLLM_USE_FLASHINFER_SAMPLER": "0"}},
         command_override_by_backend={"omni": [sys.executable, "-c", crash_script]},
     )
     run_dir = Path(outcome["run_dir"])
@@ -165,8 +208,11 @@ def test_runner_records_omni_startup_oom_and_marks_unsent_cases_not_tested(work_
     assert '"status": "FAIL"' in startup
     assert '"oom_detected": true' in startup
     assert '"failed_stage": "stage_1_talker"' in startup
+    assert '"vllm_use_flashinfer_sampler": "0"' in startup
     assert (run_dir / "omni" / "server.log").is_file()
 
     md = Path(outcome["comparison_md"]).read_text(encoding="utf-8")
     assert "OOM (stage_1_talker)" in md
+    assert "torch.OutOfMemoryError: CUDA out of memory on cuda:0" in md
+    assert "`omni/server.log`" in md
     assert "NOT TESTED" in md
