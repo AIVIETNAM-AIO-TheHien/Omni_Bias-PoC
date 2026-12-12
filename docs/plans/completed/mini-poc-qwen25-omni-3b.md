@@ -41,8 +41,8 @@
 - [x] Add and pass full CPU `pytest` suite (configs, fixtures, mock OpenAI multi-choice client, simulated OOM, hardware gate, `nbformat` + `nbclient`)
 - [x] Update `README.md`, `results/README.md`, and owning `docs/*.md`
 - [x] Run end-to-end on Google Colab NVIDIA L4 (24 GB) after download approval
-- [ ] Perform human listening verification on Omni `TC05.wav` / `TC06.wav` (if Omni fits on L4) or document OOM stage diagnosis
-- [ ] After listening review, move plan to `docs/plans/completed/`
+- [x] Perform human listening verification on Omni `TC05.wav` / `TC06.wav` (if Omni fits on L4) or document OOM stage diagnosis
+- [x] After listening review, move plan to `docs/plans/completed/`
 
 ## Progress and Evidence
 
@@ -55,4 +55,4 @@
 
 ## Final Results and Remaining Limitations
 
-- [First L4 run](../../../results/20261212T090737Z/comparison_table.md). [Successful L4 rerun](../../../results/20261212T095548Z/comparison_table.md). Human listening checks remain open.
+- [First L4 run](../../../results/20261212T090737Z/comparison_table.md). [Successful L4 rerun](../../../results/20261212T095548Z/comparison_table.md). The user confirmed intelligibility and completeness for both WAV files.

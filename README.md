@@ -3,7 +3,7 @@
 Minimal, reproducible proof of concept comparing **`Qwen/Qwen2.5-Omni-3B`** served sequentially on **`vllm==0.32.0` (Core)** and **`vllm==0.32.0` + `vllm-omni==0.32.0` (Omni)** using one shared OpenAI-compatible client, one pinned Hugging Face checkpoint, one fixed set of multimodal fixtures, and a 6-case × 2-backend (12-cell) evaluation matrix.
 
 > [!IMPORTANT]
-> **Verified on one NVIDIA L4.** Core passed TC01–TC04. Omni passed TC01–TC06, including speech generation. Human listening review is pending. [Latest run](results/20261212T095548Z/comparison_table.md)
+> **Verified on one NVIDIA L4.** Core passed TC01–TC04. Omni passed TC01–TC06, including speech generation. The listener confirmed clear speech and the requested content in both clips. [Latest run](results/20261212T095548Z/comparison_table.md)
 
 ## Pinned Baseline
 
@@ -78,9 +78,9 @@ To inspect a specific test case (for example, Omni `TC06`):
 ## Documentation Map
 
 - [AGENTS.md](AGENTS.md) — repository workflow and document ownership
-- [STATUS](docs/STATUS.md) — current revision, verified checks, pending listening review, blockers
+- [STATUS](docs/STATUS.md) — current revision, verified checks, listening review and evidence
 - [ARCHITECTURE](docs/ARCHITECTURE.md) — implemented modules, shared entry points, and model profile extensibility
 - [METHODOLOGY](docs/METHODOLOGY.md) — 12-cell protocol, metrics, VRAM sampling, and scoring rules
 - [DECISIONS](docs/DECISIONS.md) — recorded architectural and dependency decisions
 - [ROADMAP](docs/ROADMAP.md) — phase goals and exit criteria
-- [Active Plan](docs/plans/active/mini-poc-qwen25-omni-3b.md) — execution checklist and acceptance criteria
+- [Completed plan](docs/plans/completed/mini-poc-qwen25-omni-3b.md) — execution checklist and acceptance criteria

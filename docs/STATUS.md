@@ -2,7 +2,7 @@
 
 ## Latest Colab L4 run
 
-Run [20261212T095548Z](../results/20261212T095548Z/comparison_table.md) at `55d6b0b` reached READY on both backends. Core passed four cases and has two unsupported speech cases. Omni passed all six automatic checks. TC06 text identifies SIGNAL 42 and amber seven. The two PCM WAVs decode at 24 kHz with nonzero samples (TC05 9.12 s, TC06 11.20 s). Human listening review remains pending.
+Run [20261212T095548Z](../results/20261212T095548Z/comparison_table.md) at `55d6b0b` reached READY on both backends. Core passed four cases and has two unsupported speech cases. Omni passed all six automatic checks. TC06 text identifies SIGNAL 42 and amber seven. The two PCM WAVs decode at 24 kHz with nonzero samples (TC05 9.12 s, TC06 11.20 s). On 2026-12-12 the user listened to both clips and confirmed that the speech was clear and the requested content was present. TC05 contained the requested welcome sentence. TC06 included the image header “Signal forty-two” and the spoken code “amber seven”.
 
 Source ZIP SHA-256: `0fcf0d4977050af7d819c3838e6feb1f2648c4dbfaccba1a9b21e45b37036c6d`.
 
@@ -19,6 +19,6 @@ The server exited after 58.91 s with a sampled peak of 10,018 MiB. All six Omni 
 - [Original comparison table](../results/20261212T090737Z/comparison_table.md)
 - Source archive `20261212T090737Z_evidence.zip`, SHA-256 `361ac131f04dc93027c3ba8a8254ab322ecdd41c710ef8745bfdd4358b923ea2`. Inspect `omni/server.log` for the stage 0 traceback and `manifest.json` for installed versions.
 
-## Next action
+## Completion
 
-Record intelligibility and spoken content for TC05 and TC06. [Active plan](plans/active/mini-poc-qwen25-omni-3b.md)
+All Mini PoC acceptance checks are complete. [Completed plan](plans/completed/mini-poc-qwen25-omni-3b.md)
