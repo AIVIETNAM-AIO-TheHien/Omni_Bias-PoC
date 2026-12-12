@@ -98,6 +98,9 @@ def build_server_env(command: list[str], extra_env: dict[str, str] | None = None
                 env["PATH"] = f"{bin_dir}{os.pathsep}{existing_path}" if existing_path else bin_dir
             if exe_path.parent.name in ("bin", "Scripts"):
                 env["VIRTUAL_ENV"] = str(exe_path.parent.parent)
+    # Default to PyTorch native top-k/top-p sampler unless explicitly overridden,
+    # avoiding FlashInfer JIT C++/CUDA compilation failures on Colab L4.
+    env.setdefault("VLLM_USE_FLASHINFER_SAMPLER", "0")
     if extra_env:
         env.update(extra_env)
     return env
