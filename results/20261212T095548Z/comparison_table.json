@@ -1,0 +1,940 @@
+{
+  "schema_version": "1.0",
+  "run_id": "20261212T095548Z",
+  "created_at_utc": "2026-12-12T09:55:49.028892+00:00",
+  "git_sha": "55d6b0b186b3c21d07e5afeaa49e515d1b2fabbe",
+  "model": {
+    "profile": "qwen2_5_omni_3b",
+    "repo_id": "Qwen/Qwen2.5-Omni-3B",
+    "revision": "f75b40e3da2003cdd6e1829b1f420ca70797c34e",
+    "served_model_name": "Qwen/Qwen2.5-Omni-3B",
+    "estimated_weights_gb": 11.5,
+    "estimated_wheels_gb": 6.5,
+    "system_prompt": "You are Qwen, a virtual human developed by the Qwen Team, Alibaba Group, capable of perceiving auditory and visual inputs, as well as generating text and speech.",
+    "system_prompt_source": "https://huggingface.co/Qwen/Qwen2.5-Omni-3B#prompt-for-audio-output"
+  },
+  "installed_versions": {
+    "runner": {
+      "python": "3.13.18",
+      "vllm": null,
+      "vllm-omni": null,
+      "torch": "2.14.1+cu130",
+      "transformers": "5.24.1",
+      "openai": "2.54.0",
+      "soundfile": "0.14.0",
+      "flashinfer-python": null,
+      "ninja": null
+    },
+    "core": {
+      "python": "3.12.3",
+      "vllm": "0.32.0",
+      "vllm-omni": null,
+      "torch": "2.13.0+cu130",
+      "transformers": "5.19.0",
+      "openai": "3.68.0",
+      "soundfile": "0.14.0",
+      "flashinfer-python": "0.7.0.post1",
+      "ninja": "1.13.2"
+    },
+    "omni": {
+      "python": "3.12.3",
+      "vllm": "0.32.0",
+      "vllm-omni": "0.32.0",
+      "torch": "2.13.0+cu130",
+      "transformers": "5.19.0",
+      "openai": "3.68.0",
+      "soundfile": "0.14.0",
+      "flashinfer-python": "0.7.0.post1",
+      "ninja": "1.13.2"
+    }
+  },
+  "hardware": {
+    "os_name": "Linux",
+    "os_release": "6.6.159+",
+    "python_version": "3.13.18",
+    "cpu_count": 12,
+    "ram_total_gb": 52.96,
+    "ram_available_gb": 50.54,
+    "disk_path": "/content/omni-inference-poc",
+    "disk_free_gb": 215.18,
+    "disk_total_gb": 235.68,
+    "gpus": [
+      {
+        "index": 0,
+        "name": "NVIDIA L4",
+        "memory_total_mib": 23034,
+        "memory_used_mib": 0,
+        "memory_free_mib": 22564,
+        "driver_version": "580.82.07"
+      }
+    ],
+    "nvidia_smi_error": null
+  },
+  "hardware_gate": {
+    "eligible": true,
+    "reasons": [],
+    "estimated_download_gb": 18.0,
+    "snapshot": {
+      "os_name": "Linux",
+      "os_release": "6.6.159+",
+      "python_version": "3.13.18",
+      "cpu_count": 12,
+      "ram_total_gb": 52.96,
+      "ram_available_gb": 50.54,
+      "disk_path": "/content/omni-inference-poc",
+      "disk_free_gb": 215.18,
+      "disk_total_gb": 235.68,
+      "gpus": [
+        {
+          "index": 0,
+          "name": "NVIDIA L4",
+          "memory_total_mib": 23034,
+          "memory_used_mib": 0,
+          "memory_free_mib": 22564,
+          "driver_version": "580.82.07"
+        }
+      ],
+      "nvidia_smi_error": null
+    }
+  },
+  "weight_download_s": 36.504,
+  "vram_sample_interval_s": 0.5,
+  "backends": {
+    "core": {
+      "label": "vLLM Core",
+      "startup": {
+        "backend": "core",
+        "status": "READY",
+        "command": [
+          "/content/envs/vllm-core/bin/vllm",
+          "serve",
+          "/content/hf_cache/models--Qwen--Qwen2.5-Omni-3B/snapshots/f75b40e3da2003cdd6e1829b1f420ca70797c34e",
+          "--host",
+          "127.0.0.1",
+          "--port",
+          "8001",
+          "--served-model-name",
+          "Qwen/Qwen2.5-Omni-3B",
+          "--dtype",
+          "bfloat16",
+          "--max-model-len",
+          "4096",
+          "--max-num-seqs",
+          "1",
+          "--gpu-memory-utilization",
+          "0.85",
+          "--enforce-eager",
+          "--trust-remote-code"
+        ],
+        "log_path": "/content/omni-inference-poc/results/runs/20261212T095548Z/core/server.log",
+        "launch_to_ready_s": 81.2763,
+        "models_verified": true,
+        "available_models": [
+          "Qwen/Qwen2.5-Omni-3B"
+        ],
+        "vram_summary": {
+          "sample_interval_s": 0.5,
+          "sample_count": 157,
+          "baseline_mib": 0,
+          "peak_used_mib": 19216,
+          "min_used_mib": 0,
+          "last_used_mib": 19216,
+          "delta_peak_mib": 19216
+        },
+        "diagnostics": {
+          "oom_detected": false,
+          "failed_stage": null,
+          "weight_load_seconds": 10.7101,
+          "matched_error_lines": [],
+          "primary_error_line": null
+        },
+        "exit_code": null,
+        "error": null,
+        "launch_env": {
+          "virtual_env": "/content/envs/vllm-core",
+          "path_head": "/content/envs/vllm-core/bin",
+          "ninja_path": "/content/envs/vllm-core/bin/ninja",
+          "vllm_use_flashinfer_sampler": "0"
+        }
+      },
+      "warmup": {
+        "status": "PASS",
+        "latency_s": 1.861,
+        "text_output": "Ready.",
+        "choice_count": 1,
+        "usage": {
+          "completion_tokens": 3,
+          "prompt_tokens": 55,
+          "total_tokens": 58,
+          "completion_tokens_details": null,
+          "prompt_tokens_details": null
+        },
+        "error": null,
+        "vram_summary": {
+          "sample_interval_s": 0.5,
+          "sample_count": 5,
+          "baseline_mib": 19216,
+          "peak_used_mib": 19218,
+          "min_used_mib": 19216,
+          "last_used_mib": 19218,
+          "delta_peak_mib": 2
+        }
+      },
+      "teardown": {
+        "stopped": true,
+        "remaining_child_pids": [],
+        "port_closed": true,
+        "vram_release": {
+          "checked": true,
+          "released": true,
+          "baseline_mib": 0,
+          "observed_mib": 0,
+          "tolerance_mib": 1024,
+          "waited_s": 0.021
+        }
+      }
+    },
+    "omni": {
+      "label": "vLLM-Omni",
+      "startup": {
+        "backend": "omni",
+        "status": "READY",
+        "command": [
+          "/content/envs/vllm-omni/bin/vllm",
+          "serve",
+          "/content/hf_cache/models--Qwen--Qwen2.5-Omni-3B/snapshots/f75b40e3da2003cdd6e1829b1f420ca70797c34e",
+          "--omni",
+          "--host",
+          "127.0.0.1",
+          "--port",
+          "8002",
+          "--served-model-name",
+          "Qwen/Qwen2.5-Omni-3B",
+          "--deploy-config",
+          "/content/omni-inference-poc/configs/omni_single_l4.yaml"
+        ],
+        "log_path": "/content/omni-inference-poc/results/runs/20261212T095548Z/omni/server.log",
+        "launch_to_ready_s": 176.7807,
+        "models_verified": true,
+        "available_models": [
+          "Qwen/Qwen2.5-Omni-3B"
+        ],
+        "vram_summary": {
+          "sample_interval_s": 0.5,
+          "sample_count": 341,
+          "baseline_mib": 0,
+          "peak_used_mib": 18387,
+          "min_used_mib": 0,
+          "last_used_mib": 18387,
+          "delta_peak_mib": 18387
+        },
+        "diagnostics": {
+          "oom_detected": false,
+          "failed_stage": null,
+          "weight_load_seconds": 17.8483,
+          "matched_error_lines": [],
+          "primary_error_line": null
+        },
+        "exit_code": null,
+        "error": null,
+        "launch_env": {
+          "virtual_env": "/content/envs/vllm-omni",
+          "path_head": "/content/envs/vllm-omni/bin",
+          "ninja_path": "/content/envs/vllm-omni/bin/ninja",
+          "vllm_use_flashinfer_sampler": "0"
+        }
+      },
+      "warmup": {
+        "status": "PASS",
+        "latency_s": 0.6933,
+        "text_output": "Ready. What can I help you with?",
+        "choice_count": 1,
+        "usage": {
+          "completion_tokens": 10,
+          "prompt_tokens": 55,
+          "total_tokens": 65,
+          "completion_tokens_details": null,
+          "prompt_tokens_details": null
+        },
+        "error": null,
+        "vram_summary": {
+          "sample_interval_s": 0.5,
+          "sample_count": 3,
+          "baseline_mib": 18387,
+          "peak_used_mib": 18387,
+          "min_used_mib": 18387,
+          "last_used_mib": 18387,
+          "delta_peak_mib": 0
+        }
+      },
+      "teardown": {
+        "stopped": true,
+        "remaining_child_pids": [],
+        "port_closed": true,
+        "vram_release": {
+          "checked": true,
+          "released": true,
+          "baseline_mib": 0,
+          "observed_mib": 0,
+          "tolerance_mib": 1024,
+          "waited_s": 0.02
+        }
+      }
+    }
+  },
+  "matrix": [
+    {
+      "case_id": "TC01",
+      "case_name": "Text to Text",
+      "input_modalities": [
+        "text"
+      ],
+      "required_output_modalities": [
+        "text"
+      ],
+      "core": {
+        "case_id": "TC01",
+        "case_name": "Text to Text",
+        "backend": "core",
+        "status": "PASS",
+        "required_output_modalities": [
+          "text"
+        ],
+        "request_sent": true,
+        "latency_s": 1.4,
+        "messages_sha256": "911a087259b6a2a12d7c14a761a2b6ea5b7c06e4b826f4c1084f9ea35c974d58",
+        "payload_sha256": "6032d537e04319cacd907868332b72ea6b445df5c6e5b4f8e346f2dfd16ba463",
+        "fixture_hashes": {},
+        "text_output": "17 plus 25 is 42. One primary color is red. If you have any other math questions or color - related questions, feel free to ask.",
+        "text_output_path": "outputs/TC01.txt",
+        "audio_output_path": null,
+        "audio_inspection": null,
+        "audio_transcript": null,
+        "choice_count": 1,
+        "usage": {
+          "completion_tokens": 36,
+          "prompt_tokens": 70,
+          "total_tokens": 106,
+          "completion_tokens_details": null,
+          "prompt_tokens_details": null
+        },
+        "vram_summary": {
+          "sample_interval_s": 0.5,
+          "sample_count": 4,
+          "baseline_mib": 19218,
+          "peak_used_mib": 19218,
+          "min_used_mib": 19218,
+          "last_used_mib": 19218,
+          "delta_peak_mib": 0
+        },
+        "correctness": {
+          "label": "MATCH",
+          "matched_groups": 2,
+          "total_groups": 2,
+          "missing_groups": [],
+          "audio_listening_required": false,
+          "note": "All expected fixture facts matched in returned text/transcript."
+        },
+        "reason": null,
+        "citation": null,
+        "error": null
+      },
+      "omni": {
+        "case_id": "TC01",
+        "case_name": "Text to Text",
+        "backend": "omni",
+        "status": "PASS",
+        "required_output_modalities": [
+          "text"
+        ],
+        "request_sent": true,
+        "latency_s": 1.6221,
+        "messages_sha256": "911a087259b6a2a12d7c14a761a2b6ea5b7c06e4b826f4c1084f9ea35c974d58",
+        "payload_sha256": "0b4e88ca13c2523acf3f9c2c763dd5a0379225cd7bcb4cd3f713c1512bb612fe",
+        "fixture_hashes": {},
+        "text_output": "The sum of 17 and 25 is 42. One primary color is red. If you have any other math questions or need more information about colors, feel free to ask.",
+        "text_output_path": "outputs/TC01.txt",
+        "audio_output_path": null,
+        "audio_inspection": null,
+        "audio_transcript": null,
+        "choice_count": 1,
+        "usage": {
+          "completion_tokens": 41,
+          "prompt_tokens": 70,
+          "total_tokens": 111,
+          "completion_tokens_details": null,
+          "prompt_tokens_details": null
+        },
+        "vram_summary": {
+          "sample_interval_s": 0.5,
+          "sample_count": 5,
+          "baseline_mib": 18387,
+          "peak_used_mib": 18387,
+          "min_used_mib": 18387,
+          "last_used_mib": 18387,
+          "delta_peak_mib": 0
+        },
+        "correctness": {
+          "label": "MATCH",
+          "matched_groups": 2,
+          "total_groups": 2,
+          "missing_groups": [],
+          "audio_listening_required": false,
+          "note": "All expected fixture facts matched in returned text/transcript."
+        },
+        "reason": null,
+        "citation": null,
+        "error": null
+      }
+    },
+    {
+      "case_id": "TC02",
+      "case_name": "Text + Image to Text",
+      "input_modalities": [
+        "text",
+        "image"
+      ],
+      "required_output_modalities": [
+        "text"
+      ],
+      "core": {
+        "case_id": "TC02",
+        "case_name": "Text + Image to Text",
+        "backend": "core",
+        "status": "PASS",
+        "required_output_modalities": [
+          "text"
+        ],
+        "request_sent": true,
+        "latency_s": 2.1792,
+        "messages_sha256": "34fdaa9271b0fa706bb73ed6daf7b4195769cd42152fe04b1f0be4bbc0496941",
+        "payload_sha256": "6234aad4d19e9896a280a1c89d9ff7150b81081d7e3fefa8dd79026b3b368126",
+        "fixture_hashes": {
+          "fixtures/sample_scene.png": "24c4538fb4ec14de8a0a66f3b452e381077cd0ae4aafa0015179db3772fdd468"
+        },
+        "text_output": "The exact header label text at the top is \"SIGNAL 42\". The colored shapes shown are a red circle, a blue square, and a green triangle. If you have any other questions about this image, feel free to ask.",
+        "text_output_path": "outputs/TC02.txt",
+        "audio_output_path": null,
+        "audio_inspection": null,
+        "audio_transcript": null,
+        "choice_count": 1,
+        "usage": {
+          "completion_tokens": 50,
+          "prompt_tokens": 463,
+          "total_tokens": 513,
+          "completion_tokens_details": null,
+          "prompt_tokens_details": null
+        },
+        "vram_summary": {
+          "sample_interval_s": 0.5,
+          "sample_count": 6,
+          "baseline_mib": 19218,
+          "peak_used_mib": 19272,
+          "min_used_mib": 19218,
+          "last_used_mib": 19272,
+          "delta_peak_mib": 54
+        },
+        "correctness": {
+          "label": "MATCH",
+          "matched_groups": 4,
+          "total_groups": 4,
+          "missing_groups": [],
+          "audio_listening_required": false,
+          "note": "All expected fixture facts matched in returned text/transcript."
+        },
+        "reason": null,
+        "citation": null,
+        "error": null
+      },
+      "omni": {
+        "case_id": "TC02",
+        "case_name": "Text + Image to Text",
+        "backend": "omni",
+        "status": "PASS",
+        "required_output_modalities": [
+          "text"
+        ],
+        "request_sent": true,
+        "latency_s": 2.7793,
+        "messages_sha256": "34fdaa9271b0fa706bb73ed6daf7b4195769cd42152fe04b1f0be4bbc0496941",
+        "payload_sha256": "40b5ce65fec72e09ed9d364f3d4130120825d8725e709edfaf00f0aefe836777",
+        "fixture_hashes": {
+          "fixtures/sample_scene.png": "24c4538fb4ec14de8a0a66f3b452e381077cd0ae4aafa0015179db3772fdd468"
+        },
+        "text_output": "The exact header label text at the top is \"SIGNAL 42\". The colored shapes shown are a red circle on the left, a blue square in the middle, and a green triangle on the right. If you have any other questions about this or anything else, feel free to let me know.",
+        "text_output_path": "outputs/TC02.txt",
+        "audio_output_path": null,
+        "audio_inspection": null,
+        "audio_transcript": null,
+        "choice_count": 1,
+        "usage": {
+          "completion_tokens": 63,
+          "prompt_tokens": 463,
+          "total_tokens": 526,
+          "completion_tokens_details": null,
+          "prompt_tokens_details": null
+        },
+        "vram_summary": {
+          "sample_interval_s": 0.5,
+          "sample_count": 7,
+          "baseline_mib": 18387,
+          "peak_used_mib": 18443,
+          "min_used_mib": 18387,
+          "last_used_mib": 18443,
+          "delta_peak_mib": 56
+        },
+        "correctness": {
+          "label": "MATCH",
+          "matched_groups": 4,
+          "total_groups": 4,
+          "missing_groups": [],
+          "audio_listening_required": false,
+          "note": "All expected fixture facts matched in returned text/transcript."
+        },
+        "reason": null,
+        "citation": null,
+        "error": null
+      }
+    },
+    {
+      "case_id": "TC03",
+      "case_name": "Text + Audio to Text",
+      "input_modalities": [
+        "text",
+        "audio"
+      ],
+      "required_output_modalities": [
+        "text"
+      ],
+      "core": {
+        "case_id": "TC03",
+        "case_name": "Text + Audio to Text",
+        "backend": "core",
+        "status": "PASS",
+        "required_output_modalities": [
+          "text"
+        ],
+        "request_sent": true,
+        "latency_s": 1.6302,
+        "messages_sha256": "7b9a43e5f3d4ed1252e2222fda0dfbce15c336f5eeb27c931c6b3e435c9715d9",
+        "payload_sha256": "c1dd7a285fc637e205bf57facd0e8d8f49726dfa352fe6a80522db571eb669ca",
+        "fixture_hashes": {
+          "fixtures/sample_speech.wav": "e5aae8071697e253d089df0b3d5be634d954d28b58a7fafb509f854225e83267"
+        },
+        "text_output": "The secret audio code mentioned is amber seven. If you have any other questions or need further clarification, feel free to let me know.",
+        "text_output_path": "outputs/TC03.txt",
+        "audio_output_path": null,
+        "audio_inspection": null,
+        "audio_transcript": null,
+        "choice_count": 1,
+        "usage": {
+          "completion_tokens": 28,
+          "prompt_tokens": 152,
+          "total_tokens": 180,
+          "completion_tokens_details": null,
+          "prompt_tokens_details": null
+        },
+        "vram_summary": {
+          "sample_interval_s": 0.5,
+          "sample_count": 5,
+          "baseline_mib": 19272,
+          "peak_used_mib": 19278,
+          "min_used_mib": 19272,
+          "last_used_mib": 19278,
+          "delta_peak_mib": 6
+        },
+        "correctness": {
+          "label": "MATCH",
+          "matched_groups": 2,
+          "total_groups": 2,
+          "missing_groups": [],
+          "audio_listening_required": false,
+          "note": "All expected fixture facts matched in returned text/transcript."
+        },
+        "reason": null,
+        "citation": null,
+        "error": null
+      },
+      "omni": {
+        "case_id": "TC03",
+        "case_name": "Text + Audio to Text",
+        "backend": "omni",
+        "status": "PASS",
+        "required_output_modalities": [
+          "text"
+        ],
+        "request_sent": true,
+        "latency_s": 1.6875,
+        "messages_sha256": "7b9a43e5f3d4ed1252e2222fda0dfbce15c336f5eeb27c931c6b3e435c9715d9",
+        "payload_sha256": "ac4132dc21a190224316c47155429ca3947d464e6b2af33553531833f3f18541",
+        "fixture_hashes": {
+          "fixtures/sample_speech.wav": "e5aae8071697e253d089df0b3d5be634d954d28b58a7fafb509f854225e83267"
+        },
+        "text_output": "The secret audio code is amber seven. If you have any other questions or need further clarification about this, feel free to let me know.",
+        "text_output_path": "outputs/TC03.txt",
+        "audio_output_path": null,
+        "audio_inspection": null,
+        "audio_transcript": null,
+        "choice_count": 1,
+        "usage": {
+          "completion_tokens": 29,
+          "prompt_tokens": 152,
+          "total_tokens": 181,
+          "completion_tokens_details": null,
+          "prompt_tokens_details": null
+        },
+        "vram_summary": {
+          "sample_interval_s": 0.5,
+          "sample_count": 5,
+          "baseline_mib": 18443,
+          "peak_used_mib": 18447,
+          "min_used_mib": 18443,
+          "last_used_mib": 18447,
+          "delta_peak_mib": 4
+        },
+        "correctness": {
+          "label": "MATCH",
+          "matched_groups": 2,
+          "total_groups": 2,
+          "missing_groups": [],
+          "audio_listening_required": false,
+          "note": "All expected fixture facts matched in returned text/transcript."
+        },
+        "reason": null,
+        "citation": null,
+        "error": null
+      }
+    },
+    {
+      "case_id": "TC04",
+      "case_name": "Text + Image + Audio to Text",
+      "input_modalities": [
+        "text",
+        "image",
+        "audio"
+      ],
+      "required_output_modalities": [
+        "text"
+      ],
+      "core": {
+        "case_id": "TC04",
+        "case_name": "Text + Image + Audio to Text",
+        "backend": "core",
+        "status": "PASS",
+        "required_output_modalities": [
+          "text"
+        ],
+        "request_sent": true,
+        "latency_s": 2.1046,
+        "messages_sha256": "0039f9f8d879381a80dd23beb026009288a8bc5e269b4cad3722ae20aa5f3f2e",
+        "payload_sha256": "8a83f9daea1774ded4da930ec7d2cde9ffba36c3089048f67413fef7512d1c06",
+        "fixture_hashes": {
+          "fixtures/sample_speech.wav": "e5aae8071697e253d089df0b3d5be634d954d28b58a7fafb509f854225e83267",
+          "fixtures/sample_scene.png": "24c4538fb4ec14de8a0a66f3b452e381077cd0ae4aafa0015179db3772fdd468"
+        },
+        "text_output": "The header label in the image is \"SIGNAL 42\". There's a red circle, a blue square, and a green triangle. The secret audio code spoken is \"amber seven\". If you have any other questions about this, feel free to ask.",
+        "text_output_path": "outputs/TC04.txt",
+        "audio_output_path": null,
+        "audio_inspection": null,
+        "audio_transcript": null,
+        "choice_count": 1,
+        "usage": {
+          "completion_tokens": 54,
+          "prompt_tokens": 568,
+          "total_tokens": 622,
+          "completion_tokens_details": null,
+          "prompt_tokens_details": null
+        },
+        "vram_summary": {
+          "sample_interval_s": 0.5,
+          "sample_count": 6,
+          "baseline_mib": 19278,
+          "peak_used_mib": 19278,
+          "min_used_mib": 19278,
+          "last_used_mib": 19278,
+          "delta_peak_mib": 0
+        },
+        "correctness": {
+          "label": "MATCH",
+          "matched_groups": 5,
+          "total_groups": 5,
+          "missing_groups": [],
+          "audio_listening_required": false,
+          "note": "All expected fixture facts matched in returned text/transcript."
+        },
+        "reason": null,
+        "citation": null,
+        "error": null
+      },
+      "omni": {
+        "case_id": "TC04",
+        "case_name": "Text + Image + Audio to Text",
+        "backend": "omni",
+        "status": "PASS",
+        "required_output_modalities": [
+          "text"
+        ],
+        "request_sent": true,
+        "latency_s": 2.941,
+        "messages_sha256": "0039f9f8d879381a80dd23beb026009288a8bc5e269b4cad3722ae20aa5f3f2e",
+        "payload_sha256": "f1ff2d95921bb09867343131159d32f8f940f9e25c1a79ff02598cae8e673563",
+        "fixture_hashes": {
+          "fixtures/sample_speech.wav": "e5aae8071697e253d089df0b3d5be634d954d28b58a7fafb509f854225e83267",
+          "fixtures/sample_scene.png": "24c4538fb4ec14de8a0a66f3b452e381077cd0ae4aafa0015179db3772fdd468"
+        },
+        "text_output": "The header label in the image is \"SIGNAL 42\". There's a red circle on the left, a blue square on the right, and a green triangle below them. The secret audio code spoken is \"amber seven\". If you have any other questions about this or anything else, feel free to let me know.",
+        "text_output_path": "outputs/TC04.txt",
+        "audio_output_path": null,
+        "audio_inspection": null,
+        "audio_transcript": null,
+        "choice_count": 1,
+        "usage": {
+          "completion_tokens": 67,
+          "prompt_tokens": 568,
+          "total_tokens": 635,
+          "completion_tokens_details": null,
+          "prompt_tokens_details": null
+        },
+        "vram_summary": {
+          "sample_interval_s": 0.5,
+          "sample_count": 7,
+          "baseline_mib": 18447,
+          "peak_used_mib": 18471,
+          "min_used_mib": 18447,
+          "last_used_mib": 18471,
+          "delta_peak_mib": 24
+        },
+        "correctness": {
+          "label": "MATCH",
+          "matched_groups": 5,
+          "total_groups": 5,
+          "missing_groups": [],
+          "audio_listening_required": false,
+          "note": "All expected fixture facts matched in returned text/transcript."
+        },
+        "reason": null,
+        "citation": null,
+        "error": null
+      }
+    },
+    {
+      "case_id": "TC05",
+      "case_name": "Text to Speech",
+      "input_modalities": [
+        "text"
+      ],
+      "required_output_modalities": [
+        "audio"
+      ],
+      "core": {
+        "case_id": "TC05",
+        "case_name": "Text to Speech",
+        "backend": "core",
+        "status": "UNSUPPORTED",
+        "required_output_modalities": [
+          "audio"
+        ],
+        "request_sent": false,
+        "latency_s": null,
+        "messages_sha256": null,
+        "payload_sha256": null,
+        "fixture_hashes": {},
+        "text_output": null,
+        "text_output_path": null,
+        "audio_output_path": null,
+        "audio_inspection": null,
+        "audio_transcript": null,
+        "choice_count": null,
+        "usage": null,
+        "vram_summary": null,
+        "correctness": {
+          "label": "N/A",
+          "matched_groups": 0,
+          "total_groups": 2,
+          "missing_groups": [],
+          "audio_listening_required": false,
+          "note": "Backend does not support this modality."
+        },
+        "reason": "vLLM Core 0.32.0 serves Qwen/Qwen2.5-Omni-3B via Qwen2_5OmniThinkerForConditionalGeneration (Thinker-only text output; Talker and Code2Wav speech synthesis stages are not supported).",
+        "citation": "https://docs.vllm.ai/en/stable/models/supported_models/",
+        "error": null
+      },
+      "omni": {
+        "case_id": "TC05",
+        "case_name": "Text to Speech",
+        "backend": "omni",
+        "status": "PASS",
+        "required_output_modalities": [
+          "audio"
+        ],
+        "request_sent": true,
+        "latency_s": 18.6599,
+        "messages_sha256": "a9a2f1ac100612efa67d3ea5b80a05f031da9aaf38cd133f7628b56d9276fada",
+        "payload_sha256": "1663ae8544f4ddab56879e2ae0994f82caa402d946c8e08d853b51ee5bf356cf",
+        "fixture_hashes": {},
+        "text_output": null,
+        "text_output_path": null,
+        "audio_output_path": "outputs/TC05.wav",
+        "audio_inspection": {
+          "valid_wav": true,
+          "channels": 1,
+          "sample_width_bytes": 2,
+          "sample_rate_hz": 24000,
+          "num_frames": 218880,
+          "duration_s": 9.12,
+          "rms_normalized": 0.0814,
+          "non_silent": true,
+          "byte_length": 437804,
+          "sha256": "77d156df05c6c992345930d6744c36e79e38c485d1fa7256b1044227c7116fed",
+          "error": null
+        },
+        "audio_transcript": null,
+        "choice_count": 1,
+        "usage": {
+          "completion_tokens": 0,
+          "prompt_tokens": 0,
+          "total_tokens": 0,
+          "completion_tokens_details": null,
+          "prompt_tokens_details": null
+        },
+        "vram_summary": {
+          "sample_interval_s": 0.5,
+          "sample_count": 37,
+          "baseline_mib": 18471,
+          "peak_used_mib": 18689,
+          "min_used_mib": 18471,
+          "last_used_mib": 18689,
+          "delta_peak_mib": 218
+        },
+        "correctness": {
+          "label": "NEEDS_LISTENING",
+          "matched_groups": 0,
+          "total_groups": 2,
+          "missing_groups": [
+            [
+              "welcome"
+            ],
+            [
+              "omni"
+            ]
+          ],
+          "audio_listening_required": true,
+          "note": "Audio WAV decoded and non-silent; no accompanying text/transcript returned — human listening check required."
+        },
+        "reason": null,
+        "citation": null,
+        "error": null
+      }
+    },
+    {
+      "case_id": "TC06",
+      "case_name": "Text + Image + Audio to Text + Speech",
+      "input_modalities": [
+        "text",
+        "image",
+        "audio"
+      ],
+      "required_output_modalities": [
+        "text",
+        "audio"
+      ],
+      "core": {
+        "case_id": "TC06",
+        "case_name": "Text + Image + Audio to Text + Speech",
+        "backend": "core",
+        "status": "UNSUPPORTED",
+        "required_output_modalities": [
+          "text",
+          "audio"
+        ],
+        "request_sent": false,
+        "latency_s": null,
+        "messages_sha256": null,
+        "payload_sha256": null,
+        "fixture_hashes": {},
+        "text_output": null,
+        "text_output_path": null,
+        "audio_output_path": null,
+        "audio_inspection": null,
+        "audio_transcript": null,
+        "choice_count": null,
+        "usage": null,
+        "vram_summary": null,
+        "correctness": {
+          "label": "N/A",
+          "matched_groups": 0,
+          "total_groups": 3,
+          "missing_groups": [],
+          "audio_listening_required": false,
+          "note": "Backend does not support this modality."
+        },
+        "reason": "vLLM Core 0.32.0 serves Qwen/Qwen2.5-Omni-3B via Qwen2_5OmniThinkerForConditionalGeneration (Thinker-only text output; simultaneous text and speech synthesis is not supported).",
+        "citation": "https://docs.vllm.ai/en/stable/models/supported_models/",
+        "error": null
+      },
+      "omni": {
+        "case_id": "TC06",
+        "case_name": "Text + Image + Audio to Text + Speech",
+        "backend": "omni",
+        "status": "PASS",
+        "required_output_modalities": [
+          "text",
+          "audio"
+        ],
+        "request_sent": true,
+        "latency_s": 22.6221,
+        "messages_sha256": "3d56fdc1211f87e8f4238131ce5a6edd6b223fb3b3c33347a57d39d7c97fcc28",
+        "payload_sha256": "f9356518ba30e4ffeaab3109cc7793fb3a9f105948ecdbf73fd3fa8d71701011",
+        "fixture_hashes": {
+          "fixtures/sample_speech.wav": "e5aae8071697e253d089df0b3d5be634d954d28b58a7fafb509f854225e83267",
+          "fixtures/sample_scene.png": "24c4538fb4ec14de8a0a66f3b452e381077cd0ae4aafa0015179db3772fdd468"
+        },
+        "text_output": "The header label is \"SIGNAL 42\" and the secret audio code is \"amber seven\". If you have any other questions or need more details, feel free to ask!",
+        "text_output_path": "outputs/TC06.txt",
+        "audio_output_path": "outputs/TC06.wav",
+        "audio_inspection": {
+          "valid_wav": true,
+          "channels": 1,
+          "sample_width_bytes": 2,
+          "sample_rate_hz": 24000,
+          "num_frames": 268800,
+          "duration_s": 11.2,
+          "rms_normalized": 0.08126,
+          "non_silent": true,
+          "byte_length": 537644,
+          "sha256": "6eb8a36deb7ff7f252413cfb1ad77514c022d0bced1d5cee113c6360eadb3f2f",
+          "error": null
+        },
+        "audio_transcript": null,
+        "choice_count": 1,
+        "usage": {
+          "completion_tokens": 38,
+          "prompt_tokens": 561,
+          "total_tokens": 599,
+          "completion_tokens_details": null,
+          "prompt_tokens_details": null
+        },
+        "vram_summary": {
+          "sample_interval_s": 0.5,
+          "sample_count": 45,
+          "baseline_mib": 18689,
+          "peak_used_mib": 18767,
+          "min_used_mib": 18689,
+          "last_used_mib": 18767,
+          "delta_peak_mib": 78
+        },
+        "correctness": {
+          "label": "MATCH",
+          "matched_groups": 3,
+          "total_groups": 3,
+          "missing_groups": [],
+          "audio_listening_required": true,
+          "note": "All expected fixture facts matched in returned text/transcript. Audio output still requires human listening verification to confirm intelligible speech."
+        },
+        "reason": null,
+        "citation": null,
+        "error": null
+      }
+    }
+  ]
+}

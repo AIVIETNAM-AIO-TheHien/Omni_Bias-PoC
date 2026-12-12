@@ -1,0 +1,49 @@
+{
+  "case_id": "TC03",
+  "case_name": "Text + Audio to Text",
+  "backend": "omni",
+  "status": "PASS",
+  "required_output_modalities": [
+    "text"
+  ],
+  "request_sent": true,
+  "latency_s": 1.6875,
+  "messages_sha256": "7b9a43e5f3d4ed1252e2222fda0dfbce15c336f5eeb27c931c6b3e435c9715d9",
+  "payload_sha256": "ac4132dc21a190224316c47155429ca3947d464e6b2af33553531833f3f18541",
+  "fixture_hashes": {
+    "fixtures/sample_speech.wav": "e5aae8071697e253d089df0b3d5be634d954d28b58a7fafb509f854225e83267"
+  },
+  "text_output": "The secret audio code is amber seven. If you have any other questions or need further clarification about this, feel free to let me know.",
+  "text_output_path": "outputs/TC03.txt",
+  "audio_output_path": null,
+  "audio_inspection": null,
+  "audio_transcript": null,
+  "choice_count": 1,
+  "usage": {
+    "completion_tokens": 29,
+    "prompt_tokens": 152,
+    "total_tokens": 181,
+    "completion_tokens_details": null,
+    "prompt_tokens_details": null
+  },
+  "vram_summary": {
+    "sample_interval_s": 0.5,
+    "sample_count": 5,
+    "baseline_mib": 18443,
+    "peak_used_mib": 18447,
+    "min_used_mib": 18443,
+    "last_used_mib": 18447,
+    "delta_peak_mib": 4
+  },
+  "correctness": {
+    "label": "MATCH",
+    "matched_groups": 2,
+    "total_groups": 2,
+    "missing_groups": [],
+    "audio_listening_required": false,
+    "note": "All expected fixture facts matched in returned text/transcript."
+  },
+  "reason": null,
+  "citation": null,
+  "error": null
+}

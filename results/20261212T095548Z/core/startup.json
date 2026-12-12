@@ -1,0 +1,55 @@
+{
+  "backend": "core",
+  "status": "READY",
+  "command": [
+    "/content/envs/vllm-core/bin/vllm",
+    "serve",
+    "/content/hf_cache/models--Qwen--Qwen2.5-Omni-3B/snapshots/f75b40e3da2003cdd6e1829b1f420ca70797c34e",
+    "--host",
+    "127.0.0.1",
+    "--port",
+    "8001",
+    "--served-model-name",
+    "Qwen/Qwen2.5-Omni-3B",
+    "--dtype",
+    "bfloat16",
+    "--max-model-len",
+    "4096",
+    "--max-num-seqs",
+    "1",
+    "--gpu-memory-utilization",
+    "0.85",
+    "--enforce-eager",
+    "--trust-remote-code"
+  ],
+  "log_path": "/content/omni-inference-poc/results/runs/20261212T095548Z/core/server.log",
+  "launch_to_ready_s": 81.2763,
+  "models_verified": true,
+  "available_models": [
+    "Qwen/Qwen2.5-Omni-3B"
+  ],
+  "vram_summary": {
+    "sample_interval_s": 0.5,
+    "sample_count": 157,
+    "baseline_mib": 0,
+    "peak_used_mib": 19216,
+    "min_used_mib": 0,
+    "last_used_mib": 19216,
+    "delta_peak_mib": 19216
+  },
+  "diagnostics": {
+    "oom_detected": false,
+    "failed_stage": null,
+    "weight_load_seconds": 10.7101,
+    "matched_error_lines": [],
+    "primary_error_line": null
+  },
+  "exit_code": null,
+  "error": null,
+  "launch_env": {
+    "virtual_env": "/content/envs/vllm-core",
+    "path_head": "/content/envs/vllm-core/bin",
+    "ninja_path": "/content/envs/vllm-core/bin/ninja",
+    "vllm_use_flashinfer_sampler": "0"
+  }
+}

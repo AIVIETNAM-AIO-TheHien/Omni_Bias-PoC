@@ -1,0 +1,78 @@
+# Baseline configuration for the Qwen2.5-Omni-3B Mini PoC.
+# All model, version, port, generation, and hardware guard settings are owned here
+# so both the CLI runner and the Colab notebook execute identical parameters.
+
+experiment:
+  name: "qwen25-omni-3b-mini-poc"
+  schema_version: "1.0"
+  input_order:
+    - "audio"
+    - "image"
+    - "text"
+  warmup_prompt: "Reply with the single word READY."
+  warmup_max_tokens: 16
+
+model:
+  profile: "qwen2_5_omni_3b"
+  repo_id: "Qwen/Qwen2.5-Omni-3B"
+  revision: "f75b40e3da2003cdd6e1829b1f420ca70797c34e"
+  served_model_name: "Qwen/Qwen2.5-Omni-3B"
+  estimated_weights_gb: 11.5
+  estimated_wheels_gb: 6.5
+  system_prompt: >-
+    You are Qwen, a virtual human developed by the Qwen Team, Alibaba Group,
+    capable of perceiving auditory and visual inputs, as well as generating
+    text and speech.
+  system_prompt_source: "https://huggingface.co/Qwen/Qwen2.5-Omni-3B#prompt-for-audio-output"
+
+runtime:
+  required_os: "Linux"
+  required_gpu_substring: "L4"
+  min_vram_mib: 22000
+  min_free_disk_gb: 30.0
+  min_ram_gb: 16.0
+  vram_sample_interval_s: 0.5
+  vram_release_tolerance_mib: 1024
+  vram_release_timeout_s: 60.0
+  port_close_timeout_s: 30.0
+  startup_timeout_s: 600.0
+  request_timeout_s: 180.0
+  health_poll_interval_s: 2.0
+
+generation:
+  temperature: 0.0
+  top_p: 1.0
+  max_tokens: 192
+  seed: 42
+
+backends:
+  core:
+    label: "vLLM Core"
+    package_versions:
+      vllm: "0.32.0"
+    architecture: "Qwen2_5OmniThinkerForConditionalGeneration"
+    registry_url: "https://docs.vllm.ai/en/stable/models/supported_models/"
+    host: "127.0.0.1"
+    port: 8001
+    dtype: "bfloat16"
+    max_model_len: 4096
+    max_num_seqs: 1
+    gpu_memory_utilization: 0.85
+    enforce_eager: true
+    trust_remote_code: true
+    extra_cli_args: []
+    supports_audio_output: false
+
+  omni:
+    label: "vLLM-Omni"
+    package_versions:
+      vllm: "0.32.0"
+      vllm-omni: "0.32.0"
+    architecture: "Qwen2_5OmniForConditionalGeneration"
+    registry_url: "https://docs.vllm.ai/projects/vllm-omni/en/v0.32.0/models/supported_models/"
+    host: "127.0.0.1"
+    port: 8002
+    dtype: "bfloat16"
+    deploy_config: "configs/omni_single_l4.yaml"
+    extra_cli_args: []
+    supports_audio_output: true

@@ -1,0 +1,63 @@
+{
+  "case_id": "TC06",
+  "case_name": "Text + Image + Audio to Text + Speech",
+  "backend": "omni",
+  "status": "PASS",
+  "required_output_modalities": [
+    "text",
+    "audio"
+  ],
+  "request_sent": true,
+  "latency_s": 22.6221,
+  "messages_sha256": "3d56fdc1211f87e8f4238131ce5a6edd6b223fb3b3c33347a57d39d7c97fcc28",
+  "payload_sha256": "f9356518ba30e4ffeaab3109cc7793fb3a9f105948ecdbf73fd3fa8d71701011",
+  "fixture_hashes": {
+    "fixtures/sample_speech.wav": "e5aae8071697e253d089df0b3d5be634d954d28b58a7fafb509f854225e83267",
+    "fixtures/sample_scene.png": "24c4538fb4ec14de8a0a66f3b452e381077cd0ae4aafa0015179db3772fdd468"
+  },
+  "text_output": "The header label is \"SIGNAL 42\" and the secret audio code is \"amber seven\". If you have any other questions or need more details, feel free to ask!",
+  "text_output_path": "outputs/TC06.txt",
+  "audio_output_path": "outputs/TC06.wav",
+  "audio_inspection": {
+    "valid_wav": true,
+    "channels": 1,
+    "sample_width_bytes": 2,
+    "sample_rate_hz": 24000,
+    "num_frames": 268800,
+    "duration_s": 11.2,
+    "rms_normalized": 0.08126,
+    "non_silent": true,
+    "byte_length": 537644,
+    "sha256": "6eb8a36deb7ff7f252413cfb1ad77514c022d0bced1d5cee113c6360eadb3f2f",
+    "error": null
+  },
+  "audio_transcript": null,
+  "choice_count": 1,
+  "usage": {
+    "completion_tokens": 38,
+    "prompt_tokens": 561,
+    "total_tokens": 599,
+    "completion_tokens_details": null,
+    "prompt_tokens_details": null
+  },
+  "vram_summary": {
+    "sample_interval_s": 0.5,
+    "sample_count": 45,
+    "baseline_mib": 18689,
+    "peak_used_mib": 18767,
+    "min_used_mib": 18689,
+    "last_used_mib": 18767,
+    "delta_peak_mib": 78
+  },
+  "correctness": {
+    "label": "MATCH",
+    "matched_groups": 3,
+    "total_groups": 3,
+    "missing_groups": [],
+    "audio_listening_required": true,
+    "note": "All expected fixture facts matched in returned text/transcript. Audio output still requires human listening verification to confirm intelligible speech."
+  },
+  "reason": null,
+  "citation": null,
+  "error": null
+}

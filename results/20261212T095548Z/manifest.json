@@ -1,0 +1,267 @@
+{
+  "run_id": "20261212T095548Z",
+  "created_at_utc": "2026-12-12T09:55:49.028892+00:00",
+  "git_sha": "55d6b0b186b3c21d07e5afeaa49e515d1b2fabbe",
+  "dry_run": false,
+  "requested_backends": [
+    "core",
+    "omni"
+  ],
+  "model": {
+    "profile": "qwen2_5_omni_3b",
+    "repo_id": "Qwen/Qwen2.5-Omni-3B",
+    "revision": "f75b40e3da2003cdd6e1829b1f420ca70797c34e",
+    "served_model_name": "Qwen/Qwen2.5-Omni-3B",
+    "estimated_weights_gb": 11.5,
+    "estimated_wheels_gb": 6.5,
+    "system_prompt": "You are Qwen, a virtual human developed by the Qwen Team, Alibaba Group, capable of perceiving auditory and visual inputs, as well as generating text and speech.",
+    "system_prompt_source": "https://huggingface.co/Qwen/Qwen2.5-Omni-3B#prompt-for-audio-output"
+  },
+  "model_path_override": "/content/hf_cache/models--Qwen--Qwen2.5-Omni-3B/snapshots/f75b40e3da2003cdd6e1829b1f420ca70797c34e",
+  "weight_download_s": 36.504,
+  "installed_versions": {
+    "runner": {
+      "python": "3.13.18",
+      "vllm": null,
+      "vllm-omni": null,
+      "torch": "2.14.1+cu130",
+      "transformers": "5.24.1",
+      "openai": "2.54.0",
+      "soundfile": "0.14.0",
+      "flashinfer-python": null,
+      "ninja": null
+    },
+    "core": {
+      "python": "3.12.3",
+      "vllm": "0.32.0",
+      "vllm-omni": null,
+      "torch": "2.13.0+cu130",
+      "transformers": "5.19.0",
+      "openai": "3.68.0",
+      "soundfile": "0.14.0",
+      "flashinfer-python": "0.7.0.post1",
+      "ninja": "1.13.2"
+    },
+    "omni": {
+      "python": "3.12.3",
+      "vllm": "0.32.0",
+      "vllm-omni": "0.32.0",
+      "torch": "2.13.0+cu130",
+      "transformers": "5.19.0",
+      "openai": "3.68.0",
+      "soundfile": "0.14.0",
+      "flashinfer-python": "0.7.0.post1",
+      "ninja": "1.13.2"
+    }
+  },
+  "effective_configs": {
+    "baseline": {
+      "experiment": {
+        "name": "qwen25-omni-3b-mini-poc",
+        "schema_version": "1.0",
+        "input_order": [
+          "audio",
+          "image",
+          "text"
+        ],
+        "warmup_prompt": "Reply with the single word READY.",
+        "warmup_max_tokens": 16
+      },
+      "model": {
+        "profile": "qwen2_5_omni_3b",
+        "repo_id": "Qwen/Qwen2.5-Omni-3B",
+        "revision": "f75b40e3da2003cdd6e1829b1f420ca70797c34e",
+        "served_model_name": "Qwen/Qwen2.5-Omni-3B",
+        "estimated_weights_gb": 11.5,
+        "estimated_wheels_gb": 6.5,
+        "system_prompt": "You are Qwen, a virtual human developed by the Qwen Team, Alibaba Group, capable of perceiving auditory and visual inputs, as well as generating text and speech.",
+        "system_prompt_source": "https://huggingface.co/Qwen/Qwen2.5-Omni-3B#prompt-for-audio-output"
+      },
+      "runtime": {
+        "required_os": "Linux",
+        "required_gpu_substring": "L4",
+        "min_vram_mib": 22000,
+        "min_free_disk_gb": 30.0,
+        "min_ram_gb": 16.0,
+        "vram_sample_interval_s": 0.5,
+        "vram_release_tolerance_mib": 1024,
+        "vram_release_timeout_s": 60.0,
+        "port_close_timeout_s": 30.0,
+        "startup_timeout_s": 600.0,
+        "request_timeout_s": 180.0,
+        "health_poll_interval_s": 2.0
+      },
+      "generation": {
+        "temperature": 0.0,
+        "top_p": 1.0,
+        "max_tokens": 192,
+        "seed": 42
+      },
+      "backends": {
+        "core": {
+          "label": "vLLM Core",
+          "package_versions": {
+            "vllm": "0.32.0"
+          },
+          "architecture": "Qwen2_5OmniThinkerForConditionalGeneration",
+          "registry_url": "https://docs.vllm.ai/en/stable/models/supported_models/",
+          "host": "127.0.0.1",
+          "port": 8001,
+          "dtype": "bfloat16",
+          "max_model_len": 4096,
+          "max_num_seqs": 1,
+          "gpu_memory_utilization": 0.85,
+          "enforce_eager": true,
+          "trust_remote_code": true,
+          "extra_cli_args": [],
+          "supports_audio_output": false
+        },
+        "omni": {
+          "label": "vLLM-Omni",
+          "package_versions": {
+            "vllm": "0.32.0",
+            "vllm-omni": "0.32.0"
+          },
+          "architecture": "Qwen2_5OmniForConditionalGeneration",
+          "registry_url": "https://docs.vllm.ai/projects/vllm-omni/en/v0.32.0/models/supported_models/",
+          "host": "127.0.0.1",
+          "port": 8002,
+          "dtype": "bfloat16",
+          "deploy_config": "configs/omni_single_l4.yaml",
+          "extra_cli_args": [],
+          "supports_audio_output": true
+        }
+      }
+    },
+    "omni_deploy": {
+      "async_chunk": false,
+      "dtype": "bfloat16",
+      "trust_remote_code": true,
+      "enable_prefix_caching": false,
+      "stages": [
+        {
+          "stage_id": 0,
+          "devices": "0",
+          "max_model_len": 4096,
+          "max_num_batched_tokens": 4096,
+          "max_num_seqs": 1,
+          "gpu_memory_utilization": 0.5,
+          "enforce_eager": true,
+          "mm_processor_cache_gb": 0,
+          "default_sampling_params": {
+            "temperature": 0.0,
+            "top_p": 1.0,
+            "top_k": -1,
+            "max_tokens": 256,
+            "seed": 42,
+            "repetition_penalty": 1.1
+          }
+        },
+        {
+          "stage_id": 1,
+          "devices": "0",
+          "max_model_len": 4096,
+          "max_num_batched_tokens": 4096,
+          "max_num_seqs": 1,
+          "gpu_memory_utilization": 0.22,
+          "enforce_eager": true,
+          "default_sampling_params": {
+            "temperature": 0.9,
+            "top_p": 0.8,
+            "top_k": 40,
+            "max_tokens": 1024,
+            "seed": 42,
+            "repetition_penalty": 1.05
+          }
+        },
+        {
+          "stage_id": 2,
+          "devices": "0",
+          "max_num_batched_tokens": 4096,
+          "max_num_seqs": 1,
+          "gpu_memory_utilization": 0.13,
+          "enforce_eager": true,
+          "enable_flashinfer_autotune": false,
+          "async_scheduling": false,
+          "default_sampling_params": {
+            "temperature": 0.0,
+            "top_p": 1.0,
+            "top_k": -1,
+            "max_tokens": 1024,
+            "seed": 42,
+            "repetition_penalty": 1.1
+          }
+        }
+      ]
+    }
+  },
+  "fixture_checks": [
+    {
+      "rel_path": "fixtures/sample_scene.png",
+      "exists": true,
+      "expected_sha256": "24c4538fb4ec14de8a0a66f3b452e381077cd0ae4aafa0015179db3772fdd468",
+      "actual_sha256": "24c4538fb4ec14de8a0a66f3b452e381077cd0ae4aafa0015179db3772fdd468",
+      "size_bytes": 9425,
+      "ok": true,
+      "error": null
+    },
+    {
+      "rel_path": "fixtures/sample_speech.wav",
+      "exists": true,
+      "expected_sha256": "e5aae8071697e253d089df0b3d5be634d954d28b58a7fafb509f854225e83267",
+      "actual_sha256": "e5aae8071697e253d089df0b3d5be634d954d28b58a7fafb509f854225e83267",
+      "size_bytes": 105806,
+      "ok": true,
+      "error": null
+    }
+  ],
+  "hardware": {
+    "os_name": "Linux",
+    "os_release": "6.6.159+",
+    "python_version": "3.13.18",
+    "cpu_count": 12,
+    "ram_total_gb": 52.96,
+    "ram_available_gb": 50.54,
+    "disk_path": "/content/omni-inference-poc",
+    "disk_free_gb": 215.18,
+    "disk_total_gb": 235.68,
+    "gpus": [
+      {
+        "index": 0,
+        "name": "NVIDIA L4",
+        "memory_total_mib": 23034,
+        "memory_used_mib": 0,
+        "memory_free_mib": 22564,
+        "driver_version": "580.82.07"
+      }
+    ],
+    "nvidia_smi_error": null
+  },
+  "hardware_gate": {
+    "eligible": true,
+    "reasons": [],
+    "estimated_download_gb": 18.0,
+    "snapshot": {
+      "os_name": "Linux",
+      "os_release": "6.6.159+",
+      "python_version": "3.13.18",
+      "cpu_count": 12,
+      "ram_total_gb": 52.96,
+      "ram_available_gb": 50.54,
+      "disk_path": "/content/omni-inference-poc",
+      "disk_free_gb": 215.18,
+      "disk_total_gb": 235.68,
+      "gpus": [
+        {
+          "index": 0,
+          "name": "NVIDIA L4",
+          "memory_total_mib": 23034,
+          "memory_used_mib": 0,
+          "memory_free_mib": 22564,
+          "driver_version": "580.82.07"
+        }
+      ],
+      "nvidia_smi_error": null
+    }
+  }
+}

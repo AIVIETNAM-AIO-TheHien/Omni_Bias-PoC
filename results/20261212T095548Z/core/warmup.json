@@ -1,0 +1,23 @@
+{
+  "status": "PASS",
+  "latency_s": 1.861,
+  "text_output": "Ready.",
+  "choice_count": 1,
+  "usage": {
+    "completion_tokens": 3,
+    "prompt_tokens": 55,
+    "total_tokens": 58,
+    "completion_tokens_details": null,
+    "prompt_tokens_details": null
+  },
+  "error": null,
+  "vram_summary": {
+    "sample_interval_s": 0.5,
+    "sample_count": 5,
+    "baseline_mib": 19216,
+    "peak_used_mib": 19218,
+    "min_used_mib": 19216,
+    "last_used_mib": 19218,
+    "delta_peak_mib": 2
+  }
+}

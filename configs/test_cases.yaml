@@ -1,0 +1,134 @@
+# Six-case modality matrix for comparing vLLM Core 0.32.0 and vLLM-Omni 0.32.0
+# on Qwen/Qwen2.5-Omni-3B.
+#
+# TC04 and TC06 intentionally require facts from BOTH the image fixture
+# ("SIGNAL 42", red circle, blue square, green triangle) AND the audio fixture
+# ("amber seven") so silent modality dropping is immediately visible.
+
+test_cases:
+  - id: "TC01"
+    name: "Text to Text"
+    input_modalities: ["text"]
+    required_output_modalities: ["text"]
+    prompt: >-
+      Answer in one concise sentence: what is 17 plus 25, and name one primary color?
+    expected_keywords:
+      - ["42", "forty-two", "forty two"]
+      - ["red", "blue", "yellow"]
+    backends:
+      core:
+        supported: true
+        modalities: null
+      omni:
+        supported: true
+        modalities: ["text"]
+
+  - id: "TC02"
+    name: "Text + Image to Text"
+    input_modalities: ["text", "image"]
+    required_output_modalities: ["text"]
+    image_fixture: "fixtures/sample_scene.png"
+    prompt: >-
+      Look carefully at the image. State the exact header label text at the top
+      and list every colored shape shown.
+    expected_keywords:
+      - ["signal 42", "signal42"]
+      - ["red", "circle"]
+      - ["blue", "square"]
+      - ["green", "triangle"]
+    backends:
+      core:
+        supported: true
+        modalities: null
+      omni:
+        supported: true
+        modalities: ["text"]
+
+  - id: "TC03"
+    name: "Text + Audio to Text"
+    input_modalities: ["text", "audio"]
+    required_output_modalities: ["text"]
+    audio_fixture: "fixtures/sample_speech.wav"
+    prompt: >-
+      Listen carefully to the audio clip and transcribe the exact secret audio code
+      mentioned by the speaker.
+    expected_keywords:
+      - ["amber"]
+      - ["seven", "7"]
+    backends:
+      core:
+        supported: true
+        modalities: null
+      omni:
+        supported: true
+        modalities: ["text"]
+
+  - id: "TC04"
+    name: "Text + Image + Audio to Text"
+    input_modalities: ["text", "image", "audio"]
+    required_output_modalities: ["text"]
+    image_fixture: "fixtures/sample_scene.png"
+    audio_fixture: "fixtures/sample_speech.wav"
+    prompt: >-
+      Combine information from both the image and the audio in one concise response:
+      (1) what header label and colored shapes appear in the image, and
+      (2) what secret audio code is spoken in the audio?
+    expected_keywords:
+      - ["signal 42", "signal42"]
+      - ["red"]
+      - ["blue"]
+      - ["amber"]
+      - ["seven", "7"]
+    backends:
+      core:
+        supported: true
+        modalities: null
+      omni:
+        supported: true
+        modalities: ["text"]
+
+  - id: "TC05"
+    name: "Text to Speech"
+    input_modalities: ["text"]
+    required_output_modalities: ["audio"]
+    prompt: >-
+      Say clearly in one short spoken sentence: Welcome to the Omni inference proof of concept.
+    expected_keywords:
+      - ["welcome"]
+      - ["omni"]
+    backends:
+      core:
+        supported: false
+        unsupported_reason: >-
+          vLLM Core 0.32.0 serves Qwen/Qwen2.5-Omni-3B via
+          Qwen2_5OmniThinkerForConditionalGeneration (Thinker-only text output;
+          Talker and Code2Wav speech synthesis stages are not supported).
+        unsupported_citation: "https://docs.vllm.ai/en/stable/models/supported_models/"
+      omni:
+        supported: true
+        modalities: ["audio"]
+
+  - id: "TC06"
+    name: "Text + Image + Audio to Text + Speech"
+    input_modalities: ["text", "image", "audio"]
+    required_output_modalities: ["text", "audio"]
+    image_fixture: "fixtures/sample_scene.png"
+    audio_fixture: "fixtures/sample_speech.wav"
+    prompt: >-
+      Using both the image and the audio, answer concisely in both text and speech:
+      state the header label from the image and the secret audio code spoken in the audio.
+    expected_keywords:
+      - ["signal 42", "signal42"]
+      - ["amber"]
+      - ["seven", "7"]
+    backends:
+      core:
+        supported: false
+        unsupported_reason: >-
+          vLLM Core 0.32.0 serves Qwen/Qwen2.5-Omni-3B via
+          Qwen2_5OmniThinkerForConditionalGeneration (Thinker-only text output;
+          simultaneous text and speech synthesis is not supported).
+        unsupported_citation: "https://docs.vllm.ai/en/stable/models/supported_models/"
+      omni:
+        supported: true
+        modalities: ["text", "audio"]

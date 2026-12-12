@@ -1,0 +1,47 @@
+{
+  "case_id": "TC01",
+  "case_name": "Text to Text",
+  "backend": "core",
+  "status": "PASS",
+  "required_output_modalities": [
+    "text"
+  ],
+  "request_sent": true,
+  "latency_s": 1.4,
+  "messages_sha256": "911a087259b6a2a12d7c14a761a2b6ea5b7c06e4b826f4c1084f9ea35c974d58",
+  "payload_sha256": "6032d537e04319cacd907868332b72ea6b445df5c6e5b4f8e346f2dfd16ba463",
+  "fixture_hashes": {},
+  "text_output": "17 plus 25 is 42. One primary color is red. If you have any other math questions or color - related questions, feel free to ask.",
+  "text_output_path": "outputs/TC01.txt",
+  "audio_output_path": null,
+  "audio_inspection": null,
+  "audio_transcript": null,
+  "choice_count": 1,
+  "usage": {
+    "completion_tokens": 36,
+    "prompt_tokens": 70,
+    "total_tokens": 106,
+    "completion_tokens_details": null,
+    "prompt_tokens_details": null
+  },
+  "vram_summary": {
+    "sample_interval_s": 0.5,
+    "sample_count": 4,
+    "baseline_mib": 19218,
+    "peak_used_mib": 19218,
+    "min_used_mib": 19218,
+    "last_used_mib": 19218,
+    "delta_peak_mib": 0
+  },
+  "correctness": {
+    "label": "MATCH",
+    "matched_groups": 2,
+    "total_groups": 2,
+    "missing_groups": [],
+    "audio_listening_required": false,
+    "note": "All expected fixture facts matched in returned text/transcript."
+  },
+  "reason": null,
+  "citation": null,
+  "error": null
+}
